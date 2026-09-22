@@ -1,0 +1,20 @@
+# Credenciales — NUNCA subir a git
+/config/config.php
+.env
+.env.*
+
+# Caché de reseñas de Google (se regenera sola en cada deploy)
+/cache/*.json
+
+# Logs y archivos temporales
+*.log
+*.tmp
+_tmp_*
+
+# Dependencias PHP, si se instala PHPMailer vía Composer
+/vendor/
+composer.lock
+
+# Sistema
+.DS_Store
+Thumbs.db

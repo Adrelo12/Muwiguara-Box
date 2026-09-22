@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mugiwara Box | CrossFit y Hyrox en Dos Hermanas, Sevilla</title>
+  <meta name="description" content="Box de CrossFit en Dos Hermanas (Sevilla). Entrenamiento funcional, WOD diario y preparación Hyrox con coaches certificados. Reserva tu clase de prueba gratis." />
+  <meta name="keywords" content="crossfit dos hermanas, box crossfit sevilla, hyrox sevilla, entrenamiento funcional dos hermanas, mugiwara box" />
+  <meta name="author" content="Mugiwara Box" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.mugiwarabox.es/" />
+  <meta name="theme-color" content="#0B0B0C" />
+  <!-- Respaldo para el vídeo embebido de YouTube: sin esto, YouTube puede devolver
+       el error de reproductor 153 al no recibir cabecera de referrer. -->
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mugiwara Box" />
+  <meta property="og:title" content="Mugiwara Box | CrossFit y Hyrox en Dos Hermanas, Sevilla" />
+  <meta property="og:description" content="Entrenamiento funcional, WOD diario y preparación Hyrox con coaches certificados en Dos Hermanas, Sevilla. Clase de prueba gratis." />
+  <!-- TODO: sustituir por foto real del box, 1200x630px -->
+  <meta property="og:image" content="https://www.mugiwarabox.es/assets/img/og-image.jpg" />
+  <meta property="og:url" content="https://www.mugiwarabox.es/" />
+  <meta property="og:locale" content="es_ES" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mugiwara Box | CrossFit y Hyrox en Dos Hermanas, Sevilla" />
+  <meta name="twitter:description" content="Entrenamiento funcional, WOD diario y preparación Hyrox con coaches certificados en Dos Hermanas, Sevilla." />
+  <meta name="twitter:image" content="https://www.mugiwarabox.es/assets/img/og-image.jpg" />
+
+  <!-- Favicon: emblema real de Mugiwara Box (versión negra, para fondos claros de pestaña) -->
+  <link rel="icon" type="image/png" href="assets/img/icons/logo-black-transparent.png" />
+  <link rel="apple-touch-icon" href="assets/img/icons/logo-black-transparent.png" />
+
+  <!-- Fuentes: Anton (titulares con carácter) + Inter (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS (Play CDN) + config del sistema de diseño -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <!--
+    Alpine.js: los scripts que registran componentes (Alpine.data) van SIEMPRE
+    antes que el core de Alpine. Con `defer`, el orden de ejecución es el del
+    documento; si Alpine se cargara primero, se auto-inicia en cuanto se
+    ejecuta (el documento ya está "interactive" a esa altura) y dispara
+    'alpine:init' antes de que app.js/reviews.js lleguen a escucharlo, dejando
+    todos los x-data sin registrar. Por eso van al final.
+  -->
+  <script defer src="assets/js/app.js"></script>
+  <script defer src="assets/js/reviews.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <!-- Schema.org: negocio local (datos reales) -->
+  <!--
+    id="ld-business": reviews.js reescribe este bloque en cuanto llegan datos
+    reales de Google (rating/nº de reseñas) para añadir "aggregateRating".
+    Nunca se rellena con las reseñas de ejemplo/fallback, solo con datos
+    reales de la API — publicar una valoración inventada en datos
+    estructurados sería engañoso de cara a buscadores.
+  -->
+  <script type="application/ld+json" id="ld-business">
+  {
+    "@context": "https://schema.org",
+    "@type": "ExerciseGym",
+    "name": "Mugiwara Box",
+    "image": "https://www.mugiwarabox.es/assets/img/og-image.jpg",
+    "url": "https://www.mugiwarabox.es/",
+    "telephone": "+34600265451",
+    "priceRange": "€€",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Calle Siroco 17",
+      "addressLocality": "Dos Hermanas",
+      "addressRegion": "Sevilla",
+      "postalCode": "41702",
+      "addressCountry": "ES"
+    },
+    "sameAs": [
+      "https://www.instagram.com/mugiwarabox_doshermanas/"
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "07:00",
+        "closes": "21:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Saturday"],
+        "opens": "09:00",
+        "closes": "11:00"
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-paper text-ink antialiased">
+
+  <!-- ==================== HEADER ==================== -->
+  <header
+    x-data="siteHeader"
+    x-cloak
+    :class="scrolled ? 'header-scrolled' : 'bg-transparent'"
+    class="fixed top-0 inset-x-0 z-50 transition-colors duration-300"
+  >
+    <nav class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Logo -->
+        <a href="#inicio" class="flex items-center gap-3 shrink-0">
+          <img src="assets/img/icons/logo-white-transparent.png" alt="Mugiwara Box" class="h-11 w-11" />
+          <span class="font-display text-xl tracking-widish text-white leading-none">
+            MUGIWARA <span class="text-brand-500">BOX</span>
+          </span>
+        </a>
+
+        <!-- Nav desktop -->
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="#cross-training" class="text-sm font-semibold text-paper/80 hover:text-white transition-colors">Cross Training</a>
+          <a href="#coaches" class="text-sm font-semibold text-paper/80 hover:text-white transition-colors">Coaches</a>
+          <a href="#actividades" class="text-sm font-semibold text-paper/80 hover:text-white transition-colors">Actividades</a>
+          <a href="#horarios" class="text-sm font-semibold text-paper/80 hover:text-white transition-colors">Horarios</a>
+          <a href="#tarifas" class="text-sm font-semibold text-paper/80 hover:text-white transition-colors">Tarifas</a>
+          <a href="#faq" class="text-sm font-semibold text-paper/80 hover:text-white transition-colors">FAQ</a>
+          <a href="#contacto" class="text-sm font-semibold text-paper/80 hover:text-white transition-colors">Contacto</a>
+          <a href="#ubicacion" class="text-sm font-semibold text-paper/80 hover:text-white transition-colors">Ubicación</a>
+        </div>
+
+        <!-- CTAs desktop -->
+        <div class="hidden lg:flex items-center gap-3">
+          <a
+            :href="cuentaHref"
+            x-text="cuentaLabel"
+            class="text-sm font-bold text-white/90 hover:text-hyrox transition-colors"
+          ></a>
+          <a href="#contacto" class="btn btn-primary text-xs">Apúntate ahora</a>
+        </div>
+
+        <!-- Botón menú móvil -->
+        <button
+          @click="mobileOpen = !mobileOpen"
+          class="lg:hidden inline-flex items-center justify-center w-11 h-11 text-white"
+          :aria-expanded="mobileOpen"
+          aria-label="Abrir menú"
+        >
+          <svg x-show="!mobileOpen" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg x-show="mobileOpen" x-cloak class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Menú móvil desplegable -->
+    <div
+      x-show="mobileOpen"
+      x-cloak
+      x-transition:enter="transition ease-out duration-200"
+      x-transition:enter-start="opacity-0 -translate-y-2"
+      x-transition:enter-end="opacity-100 translate-y-0"
+      x-transition:leave="transition ease-in duration-150"
+      x-transition:leave-start="opacity-100 translate-y-0"
+      x-transition:leave-end="opacity-0 -translate-y-2"
+      class="lg:hidden bg-ink border-t border-white/10"
+    >
+      <div class="px-5 py-6 flex flex-col gap-1">
+        <a @click="closeMobile()" href="#cross-training" class="py-3 text-base font-semibold text-white/90 border-b border-white/5">Cross Training</a>
+        <a @click="closeMobile()" href="#coaches" class="py-3 text-base font-semibold text-white/90 border-b border-white/5">Coaches</a>
+        <a @click="closeMobile()" href="#actividades" class="py-3 text-base font-semibold text-white/90 border-b border-white/5">Actividades</a>
+        <a @click="closeMobile()" href="#horarios" class="py-3 text-base font-semibold text-white/90 border-b border-white/5">Horarios</a>
+        <a @click="closeMobile()" href="#tarifas" class="py-3 text-base font-semibold text-white/90 border-b border-white/5">Tarifas</a>
+        <a @click="closeMobile()" href="#faq" class="py-3 text-base font-semibold text-white/90 border-b border-white/5">FAQ</a>
+        <a @click="closeMobile()" href="#contacto" class="py-3 text-base font-semibold text-white/90 border-b border-white/5">Contacto</a>
+        <a @click="closeMobile()" href="#ubicacion" class="py-3 text-base font-semibold text-white/90 border-b border-white/5">Ubicación</a>
+        <a
+          @click="closeMobile()"
+          :href="cuentaHref"
+          class="py-3 text-base font-bold text-hyrox"
+        >
+          <span x-text="cuentaLabel"></span> →
+        </a>
+        <a @click="closeMobile()" href="#contacto" class="btn btn-primary w-full mt-3">Apúntate ahora</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <!-- TODO: sustituir background-image por foto/vídeo real del box en acción (mín. 1920x1080) -->
+  <section
+    id="inicio"
+    class="relative min-h-screen flex items-end bg-ink bg-cover bg-center"
+    style="background-image: url('assets/img/hero/hero-box.jpg');"
+  >
+    <!-- Glow decorativo por si aún no hay foto real cargada -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="absolute -top-24 -right-24 w-[36rem] h-[36rem] bg-brand-600/25 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 -left-24 w-[28rem] h-[28rem] bg-hyrox/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Overlay de contraste para legibilidad del texto -->
+    <div class="absolute inset-0 hero-overlay"></div>
+
+    <div class="relative z-10 w-full mx-auto max-w-7xl px-5 lg:px-8 pb-24 pt-40">
+      <!-- Eyebrow -->
+      <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 rounded-full px-4 py-1.5 mb-6">
+        <span class="w-2 h-2 rounded-full bg-hyrox"></span>
+        <span class="text-xs font-bold tracking-widish uppercase text-white">CrossFit · Funcional · Hyrox</span>
+      </div>
+
+      <h1 class="font-display uppercase text-white leading-[0.95] text-5xl sm:text-6xl lg:text-8xl tracking-tightest max-w-4xl">
+        Forjando <span class="text-brand-500">atletas</span> de élite
+      </h1>
+
+      <p class="mt-6 max-w-xl text-base sm:text-lg text-white/80 font-medium">
+        El box de CrossFit de Dos Hermanas donde te preparamos, además, para competir en
+        <span class="text-hyrox font-bold">Hyrox</span>. Comunidad real, coaches certificados
+        y entrenamientos que cambian tu físico y tu cabeza.
+      </p>
+
+      <div class="mt-10 flex flex-col sm:flex-row gap-4">
+        <a href="#contacto" class="btn btn-primary">Clase de prueba gratis</a>
+        <a href="#horarios" class="btn btn-outline">Ver horarios</a>
+      </div>
+
+      <!-- Info rápida -->
+      <div class="mt-14 flex flex-wrap items-center gap-x-8 gap-y-3 text-white/70 text-sm font-semibold">
+        <a href="https://maps.google.com/?q=Calle+Siroco+17,+41702+Dos+Hermanas,+Sevilla" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-white transition-colors">
+          <svg class="w-4 h-4 text-brand-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9.69 18.933a.75.75 0 00.62 0c.121-.055 4.653-2.145 7.24-5.29A9 9 0 103.09 13.643c2.587 3.145 7.12 5.235 7.24 5.29zM10 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" clip-rule="evenodd"/></svg>
+          C/ Siroco 17, Dos Hermanas
+        </a>
+        <a href="tel:+34600265451" class="flex items-center gap-2 hover:text-white transition-colors">
+          <svg class="w-4 h-4 text-brand-500" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3.5A1.5 1.5 0 013.5 2h1.148a1.5 1.5 0 011.465 1.175l.716 3.223a1.5 1.5 0 01-.464 1.442l-.94.82a10.06 10.06 0 005.83 5.83l.82-.94a1.5 1.5 0 011.442-.464l3.223.716A1.5 1.5 0 0118 15.352V16.5a1.5 1.5 0 01-1.5 1.5H15c-7.18 0-13-5.82-13-13V3.5z"/></svg>
+          600 265 451
+        </a>
+        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-white transition-colors">
+          <svg class="w-4 h-4 text-brand-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 2.163c-3.148 0-3.53.014-4.771.07-2.043.093-3.17 1.218-3.264 3.263-.056 1.242-.069 1.622-.069 4.771 0 3.149.013 3.53.07 4.771.093 2.043 1.218 3.17 3.263 3.264 1.241.056 1.622.069 4.771.069 3.149 0 3.53-.013 4.771-.069 2.043-.093 3.17-1.219 3.264-3.264.056-1.241.069-1.622.069-4.771 0-3.149-.013-3.529-.069-4.771-.093-2.043-1.221-3.17-3.264-3.263-1.243-.057-1.622-.07-4.771-.07zm0 3.678a5.996 5.996 0 110 11.991 5.996 5.996 0 010-11.991zm0 9.888a3.891 3.891 0 100-7.783 3.891 3.891 0 000 7.783zm6.406-10.845a1.44 1.44 0 11-2.881.001 1.44 1.44 0 012.881-.001z"/></svg>
+          @mugiwarabox_doshermanas
+        </a>
+      </div>
+    </div>
+
+    <!-- Indicador de scroll -->
+    <a href="#cross-training" class="hidden sm:flex absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex-col items-center gap-1 text-white/50 hover:text-white transition-colors animate-bounce-slow" aria-label="Ir a la siguiente sección">
+      <span class="text-[10px] uppercase tracking-widish">Descubre más</span>
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+      </svg>
+    </a>
+  </section>
+
+  <!-- ==================== QUÉ ES EL CROSS TRAINING ==================== -->
+  <section id="cross-training" class="bg-paper py-20 lg:py-28">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+      <!-- Columna texto -->
+      <div>
+        <span class="inline-block text-xs font-bold tracking-widish uppercase text-brand-600 mb-3">Metodología</span>
+        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-ink">
+          ¿Qué es el <span class="text-brand-500">Cross Training</span>?
+        </h2>
+
+        <p class="mt-6 text-lg text-ink/70 font-medium">
+          Entrenamiento funcional de alta intensidad que mezcla halterofilia, gimnasia y cardio
+          en sesiones que nunca se repiten. Aquí no cuentas repeticiones aburridas: compites
+          contra el reloj, contra tus compañeros de WOD y contra tu propio récord.
+        </p>
+
+        <!-- Bloque destacado Hyrox -->
+        <div class="mt-8 rounded-2xl bg-ink p-6 sm:p-7 relative overflow-hidden">
+          <div class="absolute -top-10 -right-10 w-40 h-40 bg-hyrox/10 rounded-full blur-2xl pointer-events-none"></div>
+          <div class="relative flex items-start gap-4">
+            <div class="shrink-0 w-12 h-12 rounded-xl bg-hyrox/15 border border-hyrox/30 flex items-center justify-center">
+              <svg class="w-6 h-6 text-hyrox" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-display uppercase text-xl tracking-widish text-white">Hyrox</h3>
+                <span class="text-[10px] font-bold uppercase tracking-widish bg-hyrox text-ink px-2 py-0.5 rounded-full">Nuestro plus</span>
+              </div>
+              <p class="mt-2 text-sm text-white/70 font-medium">
+                Preparamos específicamente para las carreras Hyrox: fuerza funcional + resistencia
+                para que llegues listo a competir. Es el entrenamiento diferencial de Mugiwara Box
+                frente a otros boxes de la zona.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <a href="#contacto" class="btn btn-primary mt-9">Apúntate ahora</a>
+      </div>
+
+      <!-- Columna vídeo -->
+      <div class="relative">
+        <div class="rounded-3xl overflow-hidden border-4 border-ink shadow-2xl aspect-video bg-ink">
+          <!-- Vídeo de la web original; sustituir por vídeo propio del box cuando esté disponible -->
+          <iframe
+            class="w-full h-full"
+            src="https://www.youtube.com/embed/OJ-6YFpcYhQ"
+            title="Entrenamiento en Mugiwara Box"
+            frameborder="0"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="hidden sm:flex absolute -bottom-5 -left-5 items-center gap-2 bg-white rounded-full pl-2 pr-4 py-2 shadow-lg">
+          <span class="w-8 h-8 rounded-full bg-brand-500 flex items-center justify-center text-white">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.84A1.5 1.5 0 004 4.11v11.78a1.5 1.5 0 002.3 1.27l9.34-5.89a1.5 1.5 0 000-2.54L6.3 2.84z"/></svg>
+          </span>
+          <span class="text-xs font-bold text-ink">Así se entrena en Mugiwara</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!--
+    ==================== COACHES ====================
+    Nombres reales extraídos de la web actual (Jose Fernando e Iván).
+    La web actual no publica especialidad/certificaciones ni frase personal de
+    ninguno de los dos, así que ese contenido es un EJEMPLO plausible a validar
+    con el box antes de publicar. Las fotos son placeholders (bg-gradient +
+    iniciales) hasta tener fotografía real de cada coach — así se evita el bug
+    de imágenes duplicadas/rotas de la web anterior, ya que cada tarjeta usa su
+    propio archivo e iniciales únicas en vez de una imagen genérica compartida.
+    Grid pensado para 2 coaches; al añadir más, cambiar a lg:grid-cols-3 y
+    quitar max-w-3xl del contenedor.
+  -->
+  <section id="coaches" class="bg-ink py-20 lg:py-28">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="max-w-2xl mx-auto text-center">
+        <span class="inline-block text-xs font-bold tracking-widish uppercase text-hyrox mb-3">El equipo</span>
+        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-white">
+          Coaches que te van a exigir el <span class="text-brand-500">110%</span>
+        </h2>
+        <p class="mt-6 text-lg text-white/70 font-medium">
+          Cada sesión está guiada de principio a fin. Corrigen tu técnica, adaptan el WOD a tu
+          nivel y no te dejan tirar la toalla.
+        </p>
+      </div>
+
+      <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-3xl mx-auto">
+
+        <!-- Coach: Jose Fernando -->
+        <article class="rounded-2xl bg-ink-soft border border-white/10 overflow-hidden">
+          <div class="aspect-[4/5] relative overflow-hidden bg-gradient-to-br from-ink to-brand-900 flex items-center justify-center">
+            <span class="font-display text-8xl text-white/10 select-none">JF</span>
+            <!-- TODO: sustituir por foto real -->
+            <img
+              src="assets/img/coaches/jose-fernando.jpg"
+              alt="Jose Fernando, coach en Mugiwara Box"
+              loading="lazy"
+              onerror="this.remove()"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="font-display uppercase text-xl tracking-widish text-white">Jose Fernando</h3>
+            <!-- Especialidad de ejemplo: confirmar certificaciones reales con el box -->
+            <p class="mt-1 text-xs font-bold uppercase tracking-widish text-brand-500">Coach fundador · CrossFit L2 · Hyrox Coach</p>
+            <p class="mt-4 text-sm text-white/70 font-medium">
+              "Aquí no hay dos días iguales: cada WOD es un reto nuevo para toda la familia Mugiwara."
+            </p>
+          </div>
+        </article>
+
+        <!-- Coach: Iván -->
+        <article class="rounded-2xl bg-ink-soft border border-white/10 overflow-hidden">
+          <div class="aspect-[4/5] relative overflow-hidden bg-gradient-to-br from-ink to-hyrox-dark/40 flex items-center justify-center">
+            <span class="font-display text-8xl text-white/10 select-none">IV</span>
+            <!-- TODO: sustituir por foto real -->
+            <img
+              src="assets/img/coaches/ivan.jpg"
+              alt="Iván, coach en Mugiwara Box"
+              loading="lazy"
+              onerror="this.remove()"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="font-display uppercase text-xl tracking-widish text-white">Iván</h3>
+            <!-- Especialidad de ejemplo: confirmar certificaciones reales con el box -->
+            <p class="mt-1 text-xs font-bold uppercase tracking-widish text-brand-500">Coach · CrossFit L1 · Halterofilia</p>
+            <p class="mt-4 text-sm text-white/70 font-medium">
+              "Mi objetivo es que salgas de cada clase mejor de lo que entraste, sea cual sea tu nivel."
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ACTIVIDADES ==================== -->
+  <section id="actividades" class="bg-paper py-20 lg:py-28">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="max-w-2xl mx-auto text-center">
+        <span class="inline-block text-xs font-bold tracking-widish uppercase text-brand-600 mb-3">Actividades</span>
+        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-ink">
+          Cuatro formas de entrenar
+        </h2>
+        <p class="mt-6 text-lg text-ink/70 font-medium">
+          Todas dirigidas por coach y adaptadas a tu nivel — elige la que mejor encaje contigo hoy.
+        </p>
+      </div>
+
+      <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Wod -->
+        <div class="rounded-2xl bg-white border border-ink/10 p-6 flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center">
+            <svg class="w-6 h-6 text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <rect x="2" y="9" width="3" height="6" rx="1"/>
+              <rect x="19" y="9" width="3" height="6" rx="1"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <rect x="6.5" y="7" width="2" height="10" rx="1"/>
+              <rect x="15.5" y="7" width="2" height="10" rx="1"/>
+            </svg>
+          </div>
+          <h3 class="mt-5 font-display uppercase text-lg tracking-widish text-ink">Wod</h3>
+          <p class="mt-2 text-sm text-ink/70 font-medium flex-1">
+            El entrenamiento diario de CrossFit: fuerza, gimnasia y cardio combinados en una
+            clase dirigida que cambia cada día.
+          </p>
+          <p class="mt-4 pt-4 border-t border-ink/10 text-xs font-bold uppercase tracking-widish text-ink/40">
+            Para todos los niveles
+          </p>
+        </div>
+
+        <!-- Funcional -->
+        <div class="rounded-2xl bg-white border border-ink/10 p-6 flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center">
+            <svg class="w-6 h-6 text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12h4l2-6 4 12 2-6h6"/>
+            </svg>
+          </div>
+          <h3 class="mt-5 font-display uppercase text-lg tracking-widish text-ink">Funcional</h3>
+          <p class="mt-2 text-sm text-ink/70 font-medium flex-1">
+            Fuerza y resistencia con movimientos naturales del cuerpo, sin la exigencia técnica
+            de la halterofilia olímpica.
+          </p>
+          <p class="mt-4 pt-4 border-t border-ink/10 text-xs font-bold uppercase tracking-widish text-ink/40">
+            Ideal para empezar
+          </p>
+        </div>
+
+        <!-- Open Box -->
+        <div class="rounded-2xl bg-white border border-ink/10 p-6 flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center">
+            <svg class="w-6 h-6 text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="11" width="16" height="9" rx="2"/>
+              <path d="M8 11V7a4 4 0 018 0"/>
+            </svg>
+          </div>
+          <h3 class="mt-5 font-display uppercase text-lg tracking-widish text-ink">Open Box</h3>
+          <p class="mt-2 text-sm text-ink/70 font-medium flex-1">
+            Horario libre para entrenar por tu cuenta, repetir el WOD del día o trabajar tus
+            puntos débiles con el material a tu disposición.
+          </p>
+          <p class="mt-4 pt-4 border-t border-ink/10 text-xs font-bold uppercase tracking-widish text-ink/40">
+            Para socios con experiencia
+          </p>
+        </div>
+
+        <!-- Hybrid -->
+        <div class="rounded-2xl bg-ink border border-ink p-6 flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-hyrox/15 border border-hyrox/30 flex items-center justify-center">
+            <svg class="w-6 h-6 text-hyrox" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" />
+            </svg>
+          </div>
+          <h3 class="mt-5 font-display uppercase text-lg tracking-widish text-white">Hybrid</h3>
+          <p class="mt-2 text-sm text-white/70 font-medium flex-1">
+            Carrera y estaciones funcionales al estilo Hyrox: la preparación específica para
+            competir en carreras de fitness híbridas.
+          </p>
+          <p class="mt-4 pt-4 border-t border-white/10 text-xs font-bold uppercase tracking-widish text-hyrox">
+            Para futuros competidores
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HORARIOS ==================== -->
+  <section id="horarios" class="bg-ink py-20 lg:py-28">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="max-w-2xl mx-auto text-center">
+        <span class="inline-block text-xs font-bold tracking-widish uppercase text-hyrox mb-3">Horarios</span>
+        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-white">
+          Encuentra tu clase
+        </h2>
+        <p class="mt-6 text-lg text-white/70 font-medium">
+          Filtra por tipo de clase o mira el horario completo, día a día.
+        </p>
+      </div>
+
+      <!-- Mini explicación de cada tipo de clase, para quien no conoce el CrossFit -->
+      <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
+        <div class="rounded-xl bg-ink-soft border border-white/10 p-4">
+          <div class="w-9 h-9 rounded-full bg-brand-500 flex items-center justify-center text-white">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="9" width="3" height="6" rx="1"/><rect x="19" y="9" width="3" height="6" rx="1"/><line x1="5" y1="12" x2="19" y2="12"/><rect x="6.5" y="7" width="2" height="10" rx="1"/><rect x="15.5" y="7" width="2" height="10" rx="1"/></svg>
+          </div>
+          <p class="mt-3 text-sm font-bold text-white">Wod</p>
+          <p class="mt-1 text-xs text-white/50">Fuerza, gimnasia y cardio combinados.</p>
+        </div>
+        <div class="rounded-xl bg-ink-soft border border-white/10 p-4">
+          <div class="w-9 h-9 rounded-full bg-brand-100 flex items-center justify-center text-brand-700">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>
+          </div>
+          <p class="mt-3 text-sm font-bold text-white">Funcional</p>
+          <p class="mt-1 text-xs text-white/50">Movimientos naturales, sin técnica avanzada.</p>
+        </div>
+        <div class="rounded-xl bg-ink-soft border border-white/10 p-4">
+          <div class="w-9 h-9 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0"/></svg>
+          </div>
+          <p class="mt-3 text-sm font-bold text-white">Open Box</p>
+          <p class="mt-1 text-xs text-white/50">Entrena libre a tu ritmo con el material del box.</p>
+        </div>
+        <div class="rounded-xl bg-ink-soft border border-white/10 p-4">
+          <div class="w-9 h-9 rounded-full bg-hyrox flex items-center justify-center text-ink">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+          </div>
+          <p class="mt-3 text-sm font-bold text-white">Hybrid</p>
+          <p class="mt-1 text-xs text-white/50">Carrera y estaciones funcionales, estilo Hyrox.</p>
+        </div>
+      </div>
+
+      <!-- Componente interactivo de horario -->
+      <div x-data="schedule" x-cloak class="mt-14">
+
+        <!-- Filtros (también hacen de leyenda de colores, siempre visible).
+             role="radiogroup": es una selección única entre varias opciones,
+             el patrón ARIA correcto (no es un conjunto de pestañas de
+             contenido). Flechas para moverse, como pide WAI-ARIA. -->
+        <div
+          role="radiogroup"
+          aria-label="Filtrar por tipo de clase"
+          @keydown="navegarConFlechas($event, (valor) => setFilter(valor))"
+          class="flex flex-wrap justify-center gap-2.5"
+        >
+          <button
+            type="button"
+            role="radio"
+            data-value="all"
+            :aria-checked="activeFilter === 'all' ? 'true' : 'false'"
+            :tabindex="activeFilter === 'all' ? 0 : -1"
+            @click="setFilter('all')"
+            :class="activeFilter === 'all' ? 'bg-white text-ink border-white' : 'bg-transparent text-white/70 border-white/20 hover:border-white/40'"
+            class="min-h-11 px-4 py-2 rounded-full border text-xs font-bold uppercase tracking-widish transition-colors"
+          >
+            Todas
+          </button>
+          <template x-for="type in Object.keys(CLASS_TYPES)" :key="type">
+            <button
+              type="button"
+              role="radio"
+              :data-value="type"
+              :aria-checked="activeFilter === type ? 'true' : 'false'"
+              :tabindex="activeFilter === type ? 0 : -1"
+              @click="setFilter(type)"
+              :class="activeFilter === type ? CLASS_TYPES[type].chipActive : CLASS_TYPES[type].chipIdle"
+              class="flex items-center gap-1.5 min-h-11 px-4 py-2 rounded-full border text-xs font-bold uppercase tracking-widish transition-colors"
+            >
+              <span x-html="CLASS_TYPES[type].icon" aria-hidden="true"></span>
+              <span x-text="CLASS_TYPES[type].label"></span>
+            </button>
+          </template>
+        </div>
+
+        <p class="text-center text-xs text-white/60 font-semibold mt-4">
+          Sábado horario reducido · Domingo cerrado
+        </p>
+
+        <!-- Selector de día. role="tablist": cambia todo el contenido de
+             abajo según cuál esté seleccionado (patrón de pestañas real).
+             El punto de "hoy" es independiente del resaltado de "seleccionado",
+             para que se puedan distinguir aunque coincidan. -->
+        <div
+          role="tablist"
+          aria-label="Selecciona un día de la semana"
+          @keydown="navegarConFlechas($event, (valor) => setDay(valor))"
+          class="mt-10 flex gap-2 overflow-x-auto pb-2 justify-start lg:justify-center [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          <template x-for="day in DAYS" :key="day.id">
+            <button
+              type="button"
+              role="tab"
+              :data-value="day.id"
+              :aria-selected="activeDay === day.id ? 'true' : 'false'"
+              :aria-label="day.label + (day.id === hoyId ? ' (hoy)' : '')"
+              :tabindex="activeDay === day.id ? 0 : -1"
+              @click="setDay(day.id)"
+              :class="activeDay === day.id ? 'bg-brand-500 text-ink' : (day.closed ? 'bg-transparent text-white/60 border border-white/10' : 'bg-ink-soft text-white/80 border border-white/10 hover:text-white hover:border-white/30')"
+              class="shrink-0 min-h-11 min-w-11 px-5 py-2.5 rounded-full text-sm font-extrabold transition-colors flex flex-col items-center justify-center gap-1"
+            >
+              <span x-text="day.label"></span>
+              <span
+                x-show="day.id === hoyId"
+                aria-hidden="true"
+                class="w-1.5 h-1.5 rounded-full"
+                :class="activeDay === day.id ? 'bg-ink' : 'bg-hyrox'"
+              ></span>
+            </button>
+          </template>
+        </div>
+
+        <!-- Vista por día: timeline vertical (móvil y desktop por defecto) -->
+        <div x-show="!weekView" class="mt-8 max-w-2xl mx-auto">
+          <template x-if="currentDay && currentDay.closed">
+            <div class="text-center py-16 rounded-2xl bg-ink-soft border border-white/10">
+              <p class="font-display uppercase text-2xl text-white/40">Cerrado</p>
+              <p class="mt-2 text-sm text-white/50">Los domingos el box descansa. ¡Nos vemos el lunes!</p>
+            </div>
+          </template>
+          <template x-if="!(currentDay && currentDay.closed)">
+            <div class="space-y-3">
+              <template x-for="slot in currentSlots" :key="slot.time">
+                <div class="flex items-start gap-4 rounded-xl bg-ink-soft border border-white/10 p-4">
+                  <div class="w-16 shrink-0 font-display text-lg text-white pt-1" x-text="slot.time"></div>
+                  <div class="flex-1 flex flex-wrap gap-x-5 gap-y-3">
+                    <template x-for="cls in slot.classes" :key="cls">
+                      <div>
+                        <span
+                          :class="[CLASS_TYPES[cls].pill, isDimmed(cls) ? 'opacity-30' : 'opacity-100']"
+                          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-opacity"
+                        >
+                          <span x-html="CLASS_TYPES[cls].icon" aria-hidden="true"></span>
+                          <span x-text="CLASS_TYPES[cls].label"></span>
+                        </span>
+                        <!-- Aforo real, anónimo a propósito: solo plazas ocupadas vs libres,
+                             sin iniciales ni datos de clientes (calendario público). Los
+                             cuadraditos son aria-hidden porque son puramente decorativos —
+                             el dato real lo lleva el texto oculto (sr-only) de al lado. -->
+                        <template x-if="squaresFor(slot.time, cls)">
+                          <div class="flex items-center gap-2 mt-1.5">
+                            <div class="flex flex-wrap gap-1" aria-hidden="true">
+                              <template x-for="(ocupado, i) in squaresFor(slot.time, cls)" :key="i">
+                                <div
+                                  class="w-3.5 h-3.5 rounded-sm"
+                                  :class="ocupado ? 'bg-white/70' : 'bg-white/10 border border-white/15'"
+                                ></div>
+                              </template>
+                            </div>
+                            <span class="sr-only" x-text="squaresFor(slot.time, cls).filter(Boolean).length + ' de ' + squaresFor(slot.time, cls).length + ' plazas ocupadas'"></span>
+                          </div>
+                        </template>
+                      </div>
+                    </template>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </template>
+        </div>
+
+        <!-- Toggle vista semanal completa (solo desktop) -->
+        <div class="hidden lg:flex justify-center mt-10">
+          <button
+            @click="weekView = !weekView"
+            class="text-xs font-bold uppercase tracking-widish text-hyrox hover:text-white transition-colors flex items-center gap-2"
+          >
+            <span x-text="weekView ? 'Ver por día' : 'Ver semana completa'"></span>
+            <svg class="w-3.5 h-3.5 transition-transform" :class="weekView ? 'rotate-180' : ''" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Vista semana completa (solo desktop, grid con hover por columna) -->
+        <div x-show="weekView" class="hidden lg:block mt-6 overflow-x-auto">
+          <div class="min-w-[900px] grid" style="grid-template-columns: 90px repeat(6, 1fr);">
+            <div></div>
+            <template x-for="day in DAYS.filter((d) => !d.closed)" :key="day.id">
+              <div
+                @mouseenter="hoveredDay = day.id"
+                @mouseleave="hoveredDay = null"
+                :class="hoveredDay === day.id ? 'text-white' : 'text-white/50'"
+                class="text-center text-xs font-bold uppercase tracking-widish pb-4 transition-colors"
+                x-text="day.label"
+              ></div>
+            </template>
+
+            <template x-for="time in ALL_TIMES" :key="time">
+              <div class="contents">
+                <div class="py-2.5 pr-3 text-right text-xs font-bold text-white/60 border-t border-white/5" x-text="time"></div>
+                <template x-for="day in DAYS.filter((d) => !d.closed)" :key="day.id + '-' + time">
+                  <div
+                    @mouseenter="hoveredDay = day.id"
+                    @mouseleave="hoveredDay = null"
+                    :class="hoveredDay === day.id ? 'bg-white/5' : ''"
+                    class="py-2 px-1.5 border-t border-white/5 flex flex-wrap gap-1 items-center justify-center transition-colors"
+                  >
+                    <template x-for="cls in slotsFor(day.id, time)" :key="cls">
+                      <span
+                        :class="[CLASS_TYPES[cls].pill, isDimmed(cls) ? 'opacity-30' : '']"
+                        class="inline-flex items-center justify-center w-6 h-6 rounded-full transition-opacity"
+                        :title="CLASS_TYPES[cls].label"
+                      >
+                        <span x-html="CLASS_TYPES[cls].icon"></span>
+                      </span>
+                    </template>
+                    <span x-show="slotsFor(day.id, time).length === 0" class="text-white/15 text-xs">—</span>
+                  </div>
+                </template>
+              </div>
+            </template>
+          </div>
+          <p class="mt-4 text-center text-xs text-white/60">Pasa el cursor sobre una clase para ver su nombre.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TARIFAS ==================== -->
+  <section id="tarifas" class="bg-paper py-20 lg:py-28">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="max-w-2xl mx-auto text-center">
+        <span class="inline-block text-xs font-bold tracking-widish uppercase text-brand-600 mb-3">Tarifas</span>
+        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-ink">
+          Elige tu plan
+        </h2>
+        <p class="mt-6 text-lg text-ink/70 font-medium">
+          Sin letra pequeña: paga por los días que entrenas o hazte ilimitado.
+        </p>
+      </div>
+
+      <div x-data="{ planTab: 'mensual' }" class="mt-14">
+
+        <!-- Selector de bloque, solo en móvil (en escritorio se ven los dos) -->
+        <div class="flex lg:hidden gap-2 justify-center mb-8">
+          <button
+            @click="planTab = 'mensual'"
+            :class="planTab === 'mensual' ? 'bg-ink text-white border-ink' : 'bg-transparent text-ink/60 border-ink/20'"
+            class="px-5 py-2.5 rounded-full border text-sm font-bold transition-colors"
+          >
+            Mensuales
+          </button>
+          <button
+            @click="planTab = 'competidores'"
+            :class="planTab === 'competidores' ? 'bg-ink text-white border-ink' : 'bg-transparent text-ink/60 border-ink/20'"
+            class="px-5 py-2.5 rounded-full border text-sm font-bold transition-colors"
+          >
+            Competidores
+          </button>
+        </div>
+
+        <!-- Bloque Mensuales -->
+        <div x-show="planTab === 'mensual'" class="lg:!block">
+          <h3 class="font-display uppercase text-2xl tracking-widish text-ink text-center lg:text-left">Mensuales</h3>
+          <p class="text-sm text-ink/50 font-medium text-center lg:text-left mt-1">Acceso general al box</p>
+
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="rounded-2xl bg-white border border-ink/10 p-6">
+              <p class="text-sm font-bold text-ink/60">2 días/semana</p>
+              <p class="mt-3 font-display text-4xl text-ink">40<span class="text-xl">€</span></p>
+              <p class="text-xs text-ink/40 font-semibold">/mes</p>
+            </div>
+            <div class="rounded-2xl bg-white border border-ink/10 p-6">
+              <p class="text-sm font-bold text-ink/60">3 días/semana</p>
+              <p class="mt-3 font-display text-4xl text-ink">50<span class="text-xl">€</span></p>
+              <p class="text-xs text-ink/40 font-semibold">/mes</p>
+            </div>
+            <div class="rounded-2xl bg-white border-2 border-brand-200 p-6">
+              <p class="text-sm font-bold text-ink/60">4 días/semana</p>
+              <p class="mt-3 font-display text-4xl text-ink">55<span class="text-xl">€</span></p>
+              <p class="text-xs text-ink/40 font-semibold">/mes</p>
+            </div>
+            <div class="rounded-2xl bg-ink p-6 shadow-brand relative overflow-hidden">
+              <span class="inline-block text-[10px] font-bold uppercase tracking-widish bg-brand-500 text-ink px-2.5 py-1 rounded-full">Acceso total</span>
+              <p class="mt-4 text-sm font-bold text-white/70">Ilimitada</p>
+              <p class="mt-1 font-display text-4xl text-white">65<span class="text-xl">€</span></p>
+              <p class="text-xs text-white/50 font-semibold">/mes</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bloque Competidores -->
+        <div x-show="planTab === 'competidores'" class="lg:!block mt-14">
+          <h3 class="font-display uppercase text-2xl tracking-widish text-ink text-center lg:text-left">Competidores</h3>
+          <p class="text-sm text-ink/50 font-medium text-center lg:text-left mt-1">Para quien entrena para competir</p>
+
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="rounded-2xl bg-white border border-ink/10 p-6">
+              <p class="text-sm font-bold text-ink/60">2 días/semana</p>
+              <p class="mt-3 font-display text-4xl text-ink">50<span class="text-xl">€</span></p>
+              <p class="text-xs text-ink/40 font-semibold">/mes</p>
+            </div>
+            <div class="rounded-2xl bg-white border border-ink/10 p-6">
+              <p class="text-sm font-bold text-ink/60">3 días/semana</p>
+              <p class="mt-3 font-display text-4xl text-ink">60<span class="text-xl">€</span></p>
+              <p class="text-xs text-ink/40 font-semibold">/mes</p>
+            </div>
+            <div class="rounded-2xl bg-white border-2 border-hyrox/40 p-6">
+              <p class="text-sm font-bold text-ink/60">4 días/semana</p>
+              <p class="mt-3 font-display text-4xl text-ink">65<span class="text-xl">€</span></p>
+              <p class="text-xs text-ink/40 font-semibold">/mes</p>
+            </div>
+            <div class="rounded-2xl bg-ink p-6 shadow-brand relative overflow-hidden">
+              <span class="inline-block text-[10px] font-bold uppercase tracking-widish bg-hyrox text-ink px-2.5 py-1 rounded-full">Acceso total</span>
+              <p class="mt-4 text-sm font-bold text-white/70">Ilimitada</p>
+              <p class="mt-1 font-display text-4xl text-white">75<span class="text-xl">€</span></p>
+              <p class="text-xs text-white/50 font-semibold">/mes</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bonos: discreto, pago único -->
+      <div class="mt-16 pt-12 border-t border-ink/10 text-center">
+        <h3 class="font-display uppercase text-xl tracking-widish text-ink">¿Quieres probar sin compromiso?</h3>
+        <p class="mt-2 text-sm text-ink/60 font-medium">Bonos de pago único, sin cuota ni permanencia.</p>
+        <div class="mt-6 flex flex-wrap justify-center gap-4">
+          <div class="rounded-xl border border-ink/10 bg-white px-6 py-3 flex items-center gap-3">
+            <span class="text-sm font-bold text-ink/70">Drop-in</span>
+            <span class="font-display text-xl text-ink">10€</span>
+          </div>
+          <div class="rounded-xl border border-ink/10 bg-white px-6 py-3 flex items-center gap-3">
+            <span class="text-sm font-bold text-ink/70">Bono 5 sesiones</span>
+            <span class="font-display text-xl text-ink">40€</span>
+          </div>
+          <div class="rounded-xl border border-ink/10 bg-white px-6 py-3 flex items-center gap-3">
+            <span class="text-sm font-bold text-ink/70">Bono 10 sesiones</span>
+            <span class="font-display text-xl text-ink">70€</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ofertas por permanencia: franja destacada -->
+      <div class="mt-16 rounded-3xl bg-ink p-8 sm:p-10">
+        <div class="text-center mb-8">
+          <span class="inline-block text-xs font-bold tracking-widish uppercase text-hyrox mb-2">Ahorra más</span>
+          <h3 class="font-display uppercase text-2xl sm:text-3xl text-white">Ofertas por permanencia</h3>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="text-center">
+            <div class="w-10 h-10 mx-auto rounded-full bg-white/10 flex items-center justify-center text-white/70">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+            </div>
+            <p class="mt-4 font-display text-4xl text-brand-500">-10%</p>
+            <p class="mt-1 text-xs font-bold uppercase tracking-widish text-white/60">Pago 3 meses</p>
+          </div>
+          <div class="text-center">
+            <div class="w-10 h-10 mx-auto rounded-full bg-white/10 flex items-center justify-center text-white/70">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+            </div>
+            <p class="mt-4 font-display text-4xl text-brand-500">-15%</p>
+            <p class="mt-1 text-xs font-bold uppercase tracking-widish text-white/60">Pago 6 meses</p>
+          </div>
+          <div class="text-center">
+            <div class="w-10 h-10 mx-auto rounded-full bg-white/10 flex items-center justify-center text-white/70">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+            </div>
+            <p class="mt-4 font-display text-4xl text-brand-500">-20%</p>
+            <p class="mt-1 text-xs font-bold uppercase tracking-widish text-white/60">Pago 1 año</p>
+          </div>
+          <div class="text-center">
+            <div class="w-10 h-10 mx-auto rounded-full bg-white/10 flex items-center justify-center text-white/70">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="18" cy="9" r="2.5"/><path d="M16.5 14c2.5.3 4.5 2.3 4.5 6"/></svg>
+            </div>
+            <p class="mt-4 font-display text-4xl text-brand-500">-20%</p>
+            <p class="mt-1 text-xs font-bold uppercase tracking-widish text-white/60">Tarifa amigo (1er mes)</p>
+          </div>
+        </div>
+        <p class="mt-8 text-center text-xs text-white/40">
+          Los descuentos por permanencia aplican sobre las tarifas Mensuales y Competidores. Los bonos son de pago único y no incluyen descuento adicional.
+        </p>
+      </div>
+
+      <div class="mt-14 text-center">
+        <a href="#contacto" class="btn btn-primary">Apúntate ahora</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== TESTIMONIOS ==================== -->
+  <section id="testimonios" class="bg-ink py-20 lg:py-28">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div x-data="reviews" x-cloak>
+
+        <div class="max-w-2xl mx-auto text-center">
+          <span class="inline-block text-xs font-bold tracking-widish uppercase text-hyrox mb-3">Testimonios</span>
+          <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-white">
+            Lo que dice nuestra comunidad
+          </h2>
+
+          <!-- Rating global dinámico (viene de php/reviews-proxy.php, no hardcodeado) -->
+          <div class="mt-6 inline-flex items-center gap-3 bg-ink-soft border border-white/10 rounded-full px-5 py-3">
+            <template x-if="loading">
+              <span class="text-sm text-white/50 font-semibold">Cargando reseñas de Google…</span>
+            </template>
+            <template x-if="!loading">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Mugiwara+Box+Dos+Hermanas+Sevilla"
+                target="_blank"
+                rel="noopener"
+                class="flex items-center gap-3 group"
+              >
+                <span class="font-display text-2xl text-white" x-text="formattedRating()"></span>
+                <span class="flex gap-0.5">
+                  <template x-for="(filled, i) in stars(rating)" :key="i">
+                    <svg class="w-4 h-4" :class="filled ? 'text-hyrox' : 'text-white/20'" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.287 3.957c.3.922-.755 1.688-1.538 1.118l-3.367-2.446a1 1 0 00-1.176 0l-3.367 2.446c-.783.57-1.838-.196-1.538-1.118l1.287-3.957a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 00.95-.69l1.285-3.958z"/></svg>
+                  </template>
+                </span>
+                <span class="text-sm text-white/60 font-semibold group-hover:text-white transition-colors" x-text="userRatingCount ? userRatingCount + ' reseñas en Google' : 'Ver en Google'"></span>
+              </a>
+            </template>
+          </div>
+          <p x-show="!loading && isFallback" class="mt-3 text-xs text-white/30">
+            Mostrando reseñas de ejemplo — conecta tu API key en config/config.php para ver las reales.
+          </p>
+        </div>
+
+        <!-- Carrusel -->
+        <div class="mt-14 max-w-2xl mx-auto" @mouseenter="stopAutoplay()" @mouseleave="startAutoplay()">
+          <div class="relative">
+            <div class="grid">
+              <template x-for="(item, index) in items" :key="index">
+                <div
+                  class="col-start-1 row-start-1 transition-opacity duration-500 rounded-2xl bg-ink-soft border border-white/10 p-8"
+                  :class="activeIndex === index ? 'opacity-100' : 'opacity-0 pointer-events-none'"
+                >
+                  <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-brand-600 to-ink flex items-center justify-center overflow-hidden shrink-0">
+                      <span x-show="!item.authorPhoto" class="font-display text-sm text-white/70" x-text="initials(item.authorName)"></span>
+                      <img x-show="item.authorPhoto" :src="item.authorPhoto" :alt="item.authorName" loading="lazy" class="w-full h-full object-cover" />
+                    </div>
+                    <div>
+                      <p class="text-sm font-bold text-white" x-text="item.authorName"></p>
+                      <div class="flex items-center gap-2">
+                        <span class="flex gap-0.5">
+                          <template x-for="(filled, i) in stars(item.rating)" :key="i">
+                            <svg class="w-3 h-3" :class="filled ? 'text-hyrox' : 'text-white/20'" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.287 3.957c.3.922-.755 1.688-1.538 1.118l-3.367-2.446a1 1 0 00-1.176 0l-3.367 2.446c-.783.57-1.838-.196-1.538-1.118l1.287-3.957a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 00.95-.69l1.285-3.958z"/></svg>
+                          </template>
+                        </span>
+                        <span class="text-xs text-white/40" x-text="item.relativeTime"></span>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="mt-5 text-white/80 font-medium" x-text="item.text"></p>
+                </div>
+              </template>
+
+              <!-- Skeleton mientras carga, reserva la altura de la tarjeta -->
+              <div x-show="loading" class="col-start-1 row-start-1 rounded-2xl bg-ink-soft border border-white/10 p-8 animate-pulse">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-full bg-white/10"></div>
+                  <div class="space-y-2">
+                    <div class="h-3 w-24 bg-white/10 rounded"></div>
+                    <div class="h-2 w-16 bg-white/10 rounded"></div>
+                  </div>
+                </div>
+                <div class="mt-5 space-y-2">
+                  <div class="h-3 w-full bg-white/10 rounded"></div>
+                  <div class="h-3 w-4/5 bg-white/10 rounded"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Flechas -->
+            <button
+              @click="prev()"
+              x-show="!loading && items.length > 1"
+              class="hidden sm:flex absolute top-1/2 -left-5 -translate-y-1/2 w-10 h-10 rounded-full bg-ink-soft border border-white/10 items-center justify-center text-white hover:bg-white/10 transition-colors"
+              aria-label="Reseña anterior"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+            </button>
+            <button
+              @click="next()"
+              x-show="!loading && items.length > 1"
+              class="hidden sm:flex absolute top-1/2 -right-5 -translate-y-1/2 w-10 h-10 rounded-full bg-ink-soft border border-white/10 items-center justify-center text-white hover:bg-white/10 transition-colors"
+              aria-label="Siguiente reseña"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+            </button>
+          </div>
+
+          <!-- Dots -->
+          <div class="mt-6 flex justify-center gap-2" x-show="!loading && items.length > 1">
+            <template x-for="(item, index) in items" :key="index">
+              <button
+                @click="goTo(index)"
+                class="h-2 rounded-full transition-all"
+                :class="activeIndex === index ? 'w-6 bg-brand-500' : 'w-2 bg-white/20'"
+                :aria-label="'Ir a la reseña ' + (index + 1)"
+              ></button>
+            </template>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!--
+    ==================== GALERÍA ====================
+    TODO: sustituir las 8 imágenes de assets/img/gallery/foto-N.jpg por fotos
+    reales del box (ideal: cuadradas o 4:5, bien iluminadas). Mientras no
+    existan, cada tile cae automáticamente en un degradado + icono propio
+    (nunca el mismo degradado repetido) para no reproducir el bug de
+    imágenes duplicadas de la web anterior.
+  -->
+  <section id="galeria" class="bg-paper py-20 lg:py-28">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="max-w-2xl mx-auto text-center">
+        <span class="inline-block text-xs font-bold tracking-widish uppercase text-brand-600 mb-3">Galería</span>
+        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-ink">
+          Así es un día en Mugiwara
+        </h2>
+        <p class="mt-6 text-lg text-ink/70 font-medium">
+          Sudor, hierro y buen rollo. Esto es lo que no se ve en una tabla de horarios.
+        </p>
+      </div>
+
+      <!-- Grid de fotos (bento) -->
+      <div class="mt-12 grid grid-cols-2 md:grid-cols-4 auto-rows-[140px] sm:auto-rows-[160px] md:auto-rows-[180px] grid-flow-dense gap-3 sm:gap-4">
+
+        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="md:col-span-2 md:row-span-2 relative rounded-2xl overflow-hidden bg-gradient-to-br from-ink to-brand-900 group">
+          <img src="assets/img/gallery/foto-1.jpg" alt="Entrenamiento en grupo en Mugiwara Box" loading="lazy" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <span class="absolute inset-0 flex items-center justify-center text-white/10">
+            <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+          </span>
+        </a>
+
+        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-brand-600 to-ink group">
+          <img src="assets/img/gallery/foto-2.jpg" alt="Levantamiento de pesas en Mugiwara Box" loading="lazy" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <span class="absolute inset-0 flex items-center justify-center text-white/10">
+            <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+          </span>
+        </a>
+
+        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-ink to-hyrox-dark/40 group">
+          <img src="assets/img/gallery/foto-3.jpg" alt="Sesión de Hyrox en Mugiwara Box" loading="lazy" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <span class="absolute inset-0 flex items-center justify-center text-white/10">
+            <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+          </span>
+        </a>
+
+        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-brand-800 to-brand-500 group">
+          <img src="assets/img/gallery/foto-4.jpg" alt="Coach corrigiendo técnica en Mugiwara Box" loading="lazy" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <span class="absolute inset-0 flex items-center justify-center text-white/10">
+            <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+          </span>
+        </a>
+
+        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-ink to-ink-soft group">
+          <img src="assets/img/gallery/foto-5.jpg" alt="Instalaciones de Mugiwara Box" loading="lazy" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <span class="absolute inset-0 flex items-center justify-center text-white/10">
+            <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+          </span>
+        </a>
+
+        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="md:col-span-2 relative rounded-2xl overflow-hidden bg-gradient-to-br from-hyrox-dark/50 to-ink group">
+          <img src="assets/img/gallery/foto-6.jpg" alt="Ambiente de comunidad en Mugiwara Box" loading="lazy" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <span class="absolute inset-0 flex items-center justify-center text-white/10">
+            <svg class="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+          </span>
+        </a>
+
+        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-brand-500 to-brand-900 group">
+          <img src="assets/img/gallery/foto-7.jpg" alt="Material de CrossFit en Mugiwara Box" loading="lazy" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <span class="absolute inset-0 flex items-center justify-center text-white/10">
+            <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+          </span>
+        </a>
+
+        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-ink-soft to-ink group">
+          <img src="assets/img/gallery/foto-8.jpg" alt="Celebrando un WOD en Mugiwara Box" loading="lazy" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <span class="absolute inset-0 flex items-center justify-center text-white/10">
+            <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+          </span>
+        </a>
+
+      </div>
+
+      <!-- CTA Instagram -->
+      <div class="mt-8 rounded-2xl bg-ink p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-brand-500 to-hyrox flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 2.163c-3.148 0-3.53.014-4.771.07-2.043.093-3.17 1.218-3.264 3.263-.056 1.242-.069 1.622-.069 4.771 0 3.149.013 3.53.07 4.771.093 2.043 1.218 3.17 3.263 3.264 1.241.056 1.622.069 4.771.069 3.149 0 3.53-.013 4.771-.069 2.043-.093 3.17-1.219 3.264-3.264.056-1.241.069-1.622.069-4.771 0-3.149-.013-3.529-.069-4.771-.093-2.043-1.221-3.17-3.264-3.263-1.243-.057-1.622-.07-4.771-.07zm0 3.678a5.996 5.996 0 110 11.991 5.996 5.996 0 010-11.991zm0 9.888a3.891 3.891 0 100-7.783 3.891 3.891 0 000 7.783zm6.406-10.845a1.44 1.44 0 11-2.881.001 1.44 1.44 0 012.881-.001z"/></svg>
+          </div>
+          <div>
+            <p class="font-display uppercase text-lg tracking-widish text-white">@mugiwarabox_doshermanas</p>
+            <p class="text-sm text-white/60 font-medium">Entrenamientos, retos y el día a día del box, cada semana.</p>
+          </div>
+        </div>
+        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="btn btn-primary shrink-0">Seguir en Instagram</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!--
+    ==================== FAQ ====================
+    Preguntas y respuestas de ejemplo razonables. Los dos puntos marcados con
+    TODO en assets/js/app.js (plazo de cancelación y aparcamiento) son
+    suposiciones a confirmar con el box antes de publicar.
+  -->
+  <section id="faq" class="bg-ink py-20 lg:py-28">
+    <div class="mx-auto max-w-3xl px-5 lg:px-8">
+      <div class="text-center">
+        <span class="inline-block text-xs font-bold tracking-widish uppercase text-hyrox mb-3">FAQ</span>
+        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-white">
+          Preguntas frecuentes
+        </h2>
+        <p class="mt-6 text-lg text-white/70 font-medium">
+          Lo que más nos preguntan antes de la primera clase.
+        </p>
+      </div>
+
+      <div x-data="faq" x-cloak class="mt-12 divide-y divide-white/10 border-t border-b border-white/10">
+        <template x-for="(item, index) in items" :key="index">
+          <div>
+            <button
+              @click="toggle(index)"
+              class="w-full flex items-center justify-between gap-4 py-5 text-left"
+              :aria-expanded="openIndex === index"
+            >
+              <span class="font-bold text-white" x-text="item.q"></span>
+              <svg
+                class="w-5 h-5 shrink-0 text-hyrox transition-transform duration-300"
+                :class="openIndex === index ? 'rotate-180' : ''"
+                fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div
+              class="grid transition-all duration-300 ease-in-out"
+              :class="openIndex === index ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'"
+            >
+              <div class="overflow-hidden">
+                <p class="pb-5 pr-10 text-white/70 font-medium" x-text="item.a"></p>
+              </div>
+            </div>
+          </div>
+        </template>
+      </div>
+
+      <p class="mt-10 text-center text-sm text-white/50">
+        ¿No encuentras tu respuesta?
+        <a href="#contacto" class="text-hyrox font-bold hover:text-white transition-colors">Escríbenos directamente</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACTO ==================== -->
+  <section id="contacto" class="bg-paper py-20 lg:py-28">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+
+      <!-- Columna info -->
+      <div>
+        <span class="inline-block text-xs font-bold tracking-widish uppercase text-brand-600 mb-3">Contacto</span>
+        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-ink">
+          Reserva tu clase de prueba gratis
+        </h2>
+        <p class="mt-6 text-lg text-ink/70 font-medium">
+          Cuéntanos un poco sobre ti y te contestamos en menos de 24h para cuadrar tu primera clase.
+        </p>
+
+        <div class="mt-10 space-y-4">
+          <a href="tel:+34600265451" class="flex items-center gap-3 text-ink font-bold hover:text-brand-600 transition-colors">
+            <span class="w-10 h-10 rounded-full bg-ink flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3.5A1.5 1.5 0 013.5 2h1.148a1.5 1.5 0 011.465 1.175l.716 3.223a1.5 1.5 0 01-.464 1.442l-.94.82a10.06 10.06 0 005.83 5.83l.82-.94a1.5 1.5 0 011.442-.464l3.223.716A1.5 1.5 0 0118 15.352V16.5a1.5 1.5 0 01-1.5 1.5H15c-7.18 0-13-5.82-13-13V3.5z"/></svg>
+            </span>
+            600 265 451
+          </a>
+          <p class="flex items-center gap-3 text-ink/70 font-medium">
+            <span class="w-10 h-10 rounded-full bg-ink flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9.69 18.933a.75.75 0 00.62 0c.121-.055 4.653-2.145 7.24-5.29A9 9 0 103.09 13.643c2.587 3.145 7.12 5.235 7.24 5.29zM10 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" clip-rule="evenodd"/></svg>
+            </span>
+            C/ Siroco 17, 41702 Dos Hermanas, Sevilla
+          </p>
+        </div>
+      </div>
+
+      <!-- Columna formulario -->
+      <div x-data="contactForm" x-cloak>
+
+        <form @submit.prevent="submit()" novalidate x-show="status !== 'success'" class="space-y-5">
+
+          <!-- Honeypot anti-spam: oculto visualmente, nunca con display:none (algunos bots lo detectan) -->
+          <div class="absolute -left-[9999px] w-px h-px overflow-hidden" aria-hidden="true">
+            <label for="website">No rellenar este campo</label>
+            <input type="text" id="website" name="website" x-ref="honeypot" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div>
+            <label for="nombre" class="block text-sm font-bold text-ink mb-1.5">Nombre *</label>
+            <input
+              type="text" id="nombre" name="nombre" required maxlength="100"
+              x-model="fields.nombre"
+              class="w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-brand-500 transition"
+              :class="serverErrors.nombre && 'ring-2 ring-red-500'"
+            />
+            <p x-show="serverErrors.nombre" x-text="serverErrors.nombre" class="mt-1 text-xs font-semibold text-red-600"></p>
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-bold text-ink mb-1.5">Email *</label>
+            <input
+              type="email" id="email" name="email" required
+              x-model="fields.email"
+              class="w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-brand-500 transition"
+              :class="serverErrors.email && 'ring-2 ring-red-500'"
+            />
+            <p x-show="serverErrors.email" x-text="serverErrors.email" class="mt-1 text-xs font-semibold text-red-600"></p>
+          </div>
+
+          <div>
+            <label for="telefono" class="block text-sm font-bold text-ink mb-1.5">Teléfono</label>
+            <input
+              type="tel" id="telefono" name="telefono" pattern="[0-9+()\s.-]{6,20}"
+              x-model="fields.telefono"
+              class="w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-brand-500 transition"
+              :class="serverErrors.telefono && 'ring-2 ring-red-500'"
+            />
+            <p x-show="serverErrors.telefono" x-text="serverErrors.telefono" class="mt-1 text-xs font-semibold text-red-600"></p>
+          </div>
+
+          <div>
+            <label for="mensaje" class="block text-sm font-bold text-ink mb-1.5">Mensaje *</label>
+            <textarea
+              id="mensaje" name="mensaje" required maxlength="3000" rows="4"
+              x-model="fields.mensaje"
+              class="w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-brand-500 transition resize-none"
+              :class="serverErrors.mensaje && 'ring-2 ring-red-500'"
+            ></textarea>
+            <p x-show="serverErrors.mensaje" x-text="serverErrors.mensaje" class="mt-1 text-xs font-semibold text-red-600"></p>
+          </div>
+
+          <div>
+            <div class="flex items-start gap-3">
+              <input type="checkbox" id="privacidad" name="privacidad" required x-model="privacidad" class="mt-1 w-4 h-4 accent-brand-500 shrink-0" />
+              <label for="privacidad" class="text-sm text-ink/70 font-medium">
+                He leído y acepto la
+                <a href="legal/politica-privacidad.html" class="font-bold text-ink hover:text-brand-600 transition-colors">política de privacidad</a>. *
+              </label>
+            </div>
+            <p x-show="serverErrors.privacidad" x-text="serverErrors.privacidad" class="mt-1 text-xs font-semibold text-red-600"></p>
+          </div>
+
+          <p x-show="generalError" x-text="generalError" class="text-sm font-semibold text-red-600"></p>
+
+          <button type="submit" class="btn btn-primary w-full" :disabled="status === 'submitting'">
+            <span x-text="status === 'submitting' ? 'Enviando…' : 'Enviar mensaje'"></span>
+          </button>
+        </form>
+
+        <!-- Confirmación de envío -->
+        <div x-show="status === 'success'" x-cloak class="text-center py-14 px-8 rounded-2xl bg-ink">
+          <div class="w-14 h-14 mx-auto rounded-full bg-hyrox flex items-center justify-center">
+            <svg class="w-7 h-7 text-ink" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+          </div>
+          <p class="mt-5 font-display uppercase text-2xl text-white">¡Mensaje enviado!</p>
+          <p class="mt-2 text-white/70 font-medium">Te responderemos en menos de 24h. Si lo tuyo es urgente, llámanos al 600 265 451.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!--
+    ==================== UBICACIÓN ====================
+    Mapa generado con la URL pública de Google Maps (sin API key), buscando
+    la dirección real. La web anterior tenía este mapa apuntando por error a
+    Nerja (Málaga) en vez de Dos Hermanas — aquí se construye directamente a
+    partir de la dirección real para no repetir ese fallo.
+  -->
+  <section id="ubicacion" class="bg-ink py-20 lg:py-28">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+      <!-- Columna info -->
+      <div>
+        <span class="inline-block text-xs font-bold tracking-widish uppercase text-hyrox mb-3">Ubicación</span>
+        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-white">
+          Te esperamos en Dos Hermanas
+        </h2>
+        <p class="mt-6 text-lg text-white/70 font-medium">
+          Fácil de encontrar, fácil de aparcar. Así de simple.
+        </p>
+
+        <div class="mt-8 space-y-4">
+          <p class="flex items-start gap-3 text-white font-bold">
+            <svg class="w-5 h-5 text-brand-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9.69 18.933a.75.75 0 00.62 0c.121-.055 4.653-2.145 7.24-5.29A9 9 0 103.09 13.643c2.587 3.145 7.12 5.235 7.24 5.29zM10 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" clip-rule="evenodd"/></svg>
+            C/ Siroco 17, 41702 Dos Hermanas, Sevilla
+          </p>
+          <a href="tel:+34600265451" class="flex items-center gap-3 text-white/70 font-medium hover:text-white transition-colors">
+            <svg class="w-5 h-5 text-brand-500 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3.5A1.5 1.5 0 013.5 2h1.148a1.5 1.5 0 011.465 1.175l.716 3.223a1.5 1.5 0 01-.464 1.442l-.94.82a10.06 10.06 0 005.83 5.83l.82-.94a1.5 1.5 0 011.442-.464l3.223.716A1.5 1.5 0 0118 15.352V16.5a1.5 1.5 0 01-1.5 1.5H15c-7.18 0-13-5.82-13-13V3.5z"/></svg>
+            600 265 451
+          </a>
+          <!-- Aparcamiento: confirmar detalle exacto con el box (misma nota que en FAQ) -->
+          <p class="flex items-start gap-3 text-white/70 font-medium">
+            <svg class="w-5 h-5 text-brand-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14M5 17a2 2 0 100 4 2 2 0 000-4zm14 0a2 2 0 100 4 2 2 0 000-4zM5 17V9a2 2 0 012-2h7l5 5v5" /></svg>
+            Aparcamiento gratuito en las inmediaciones
+          </p>
+        </div>
+
+        <a
+          href="https://www.google.com/maps/dir/?api=1&destination=C%2F%20Siroco%2017%2C%2041702%20Dos%20Hermanas%2C%20Sevilla"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary mt-9"
+        >
+          Cómo llegar
+        </a>
+      </div>
+
+      <!-- Columna mapa -->
+      <div class="rounded-3xl overflow-hidden border-4 border-white/10 aspect-square lg:aspect-[4/5]">
+        <iframe
+          class="w-full h-full grayscale-[20%] contrast-[1.1]"
+          src="https://www.google.com/maps?q=C%2F%20Siroco%2017%2C%2041702%20Dos%20Hermanas%2C%20Sevilla&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Mapa de Mugiwara Box en C/ Siroco 17, Dos Hermanas"
+        ></iframe>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-ink border-t border-white/10 pt-16 pb-8">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+        <!-- Marca -->
+        <div>
+          <a href="#inicio" class="flex items-center gap-3">
+            <img src="assets/img/icons/logo-white-transparent.png" alt="Mugiwara Box" class="h-11 w-11" />
+            <span class="font-display text-lg tracking-widish text-white leading-none">
+              MUGIWARA <span class="text-brand-500">BOX</span>
+            </span>
+          </a>
+          <p class="mt-4 text-sm text-white/50 font-medium">
+            CrossFit, funcional e Hyrox en Dos Hermanas, Sevilla.
+          </p>
+          <div class="mt-5 flex items-center gap-3">
+            <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/20 transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 2.163c-3.148 0-3.53.014-4.771.07-2.043.093-3.17 1.218-3.264 3.263-.056 1.242-.069 1.622-.069 4.771 0 3.149.013 3.53.07 4.771.093 2.043 1.218 3.17 3.263 3.264 1.241.056 1.622.069 4.771.069 3.149 0 3.53-.013 4.771-.069 2.043-.093 3.17-1.219 3.264-3.264.056-1.241.069-1.622.069-4.771 0-3.149-.013-3.529-.069-4.771-.093-2.043-1.221-3.17-3.264-3.263-1.243-.057-1.622-.07-4.771-.07zm0 3.678a5.996 5.996 0 110 11.991 5.996 5.996 0 010-11.991zm0 9.888a3.891 3.891 0 100-7.783 3.891 3.891 0 000 7.783zm6.406-10.845a1.44 1.44 0 11-2.881.001 1.44 1.44 0 012.881-.001z"/></svg>
+            </a>
+            <a href="https://wa.me/34600265451" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/20 transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.45 1.29 4.9L2 22l5.32-1.4a9.87 9.87 0 004.72 1.2h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.13-2.9-7C17.18 3.03 14.7 2 12.04 2zm0 18.06h-.01a8.2 8.2 0 01-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 01-1.26-4.3c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 012.41 5.83c0 4.55-3.7 8.24-8.25 8.24z"/></svg>
+            </a>
+            <a href="php/auth/login.php" aria-label="Zona de socios" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/20 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3v10.5a3 3 0 01-3 3h-10.5a3 3 0 01-3-3v-10.5a3 3 0 013-3h1.5m4.5-3H15a2.25 2.25 0 012.25 2.25v1.5A2.25 2.25 0 0115 8.25h-1.5a2.25 2.25 0 01-2.25-2.25v-1.5A2.25 2.25 0 0113.5 2.25z" /></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Navegación -->
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widish text-white/40 mb-4">Navegación</p>
+          <ul class="space-y-2.5 text-sm text-white/70 font-medium">
+            <li><a href="#cross-training" class="hover:text-white transition-colors">Cross Training</a></li>
+            <li><a href="#coaches" class="hover:text-white transition-colors">Coaches</a></li>
+            <li><a href="#horarios" class="hover:text-white transition-colors">Horarios</a></li>
+            <li><a href="#tarifas" class="hover:text-white transition-colors">Tarifas</a></li>
+            <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Contacto -->
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widish text-white/40 mb-4">Contacto</p>
+          <ul class="space-y-2.5 text-sm text-white/70 font-medium">
+            <li><a href="tel:+34600265451" class="hover:text-white transition-colors">600 265 451</a></li>
+            <li><a href="mailto:info@mugiwarabox.es" class="hover:text-white transition-colors">info@mugiwarabox.es</a></li>
+            <li>C/ Siroco 17, 41702<br>Dos Hermanas, Sevilla</li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widish text-white/40 mb-4">Legal</p>
+          <ul class="space-y-2.5 text-sm text-white/70 font-medium">
+            <li><a href="legal/aviso-legal.html" class="hover:text-white transition-colors">Aviso legal</a></li>
+            <li><a href="legal/politica-privacidad.html" class="hover:text-white transition-colors">Política de privacidad</a></li>
+            <li><a href="legal/politica-cookies.html" class="hover:text-white transition-colors">Política de cookies</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="mt-14 pt-6 border-t border-white/10 text-center text-xs text-white/40">
+        © <span data-year>2026</span> Mugiwara Box. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Actualiza el año del copyright sin depender de Alpine -->
+  <script>
+    document.querySelectorAll('[data-year]').forEach(function (el) {
+      el.textContent = new Date().getFullYear();
+    });
+  </script>
+
+  <!-- ==================== BOTÓN FLOTANTE DE WHATSAPP ==================== -->
+  <a
+    href="https://wa.me/34600265451?text=Hola%20Mugiwara%20Box%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20clases"
+    target="_blank"
+    rel="noopener"
+    aria-label="Escríbenos por WhatsApp"
+    class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#25D366] flex items-center justify-center shadow-2xl hover:scale-105 transition-transform"
+  >
+    <span class="absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-60"></span>
+    <svg class="relative w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.45 1.29 4.9L2 22l5.32-1.4a9.87 9.87 0 004.72 1.2h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.13-2.9-7C17.18 3.03 14.7 2 12.04 2zm0 18.06h-.01a8.2 8.2 0 01-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 01-1.26-4.3c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 012.41 5.83c0 4.55-3.7 8.24-8.25 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.99-1.22-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42-.14-.01-.31-.01-.47-.01a.9.9 0 00-.65.31c-.22.25-.86.84-.86 2.04 0 1.2.88 2.36 1 2.52.12.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.28z"/>
+    </svg>
+  </a>
+
+  <!-- ==================== BANNER DE COOKIES ==================== -->
+  <div
+    x-data="cookieConsent"
+    x-cloak
+    x-show="visible"
+    x-transition:enter="transition ease-out duration-300"
+    x-transition:enter-start="opacity-0 translate-y-4"
+    x-transition:enter-end="opacity-100 translate-y-0"
+    class="fixed inset-x-0 bottom-0 z-50 bg-ink border-t border-white/10"
+  >
+    <div class="mx-auto max-w-7xl px-5 lg:px-8 py-5 flex flex-col sm:flex-row items-center gap-4">
+      <p class="text-sm text-white/70 font-medium flex-1">
+        Usamos cookies propias y de terceros (como YouTube o Google Maps) para que la web funcione
+        correctamente y mejorar tu experiencia.
+        <a href="legal/politica-cookies.html" class="underline hover:text-white transition-colors">Más información</a>.
+      </p>
+      <div class="flex items-center gap-3 shrink-0">
+        <button @click="reject()" class="btn btn-outline text-xs">Solo necesarias</button>
+        <button @click="accept()" class="btn btn-primary text-xs">Aceptar todo</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

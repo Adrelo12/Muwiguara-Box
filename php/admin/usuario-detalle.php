@@ -1,0 +1,80 @@
+<?php
+/**
+ * Historial completo de reservas de un cliente concreto (solo lectura).
+ */
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/../auth/session-check.php';
+require_once __DIR__ . '/../db.php';
+require_once __DIR__ . '/_layout.php';
+
+$usuario = require_role('admin');
+$pdo = get_pdo();
+
+$id = (int) ($_GET['id'] ?? 0);
+
+$stmt = $pdo->prepare("SELECT * FROM usuarios WHERE id = ? AND rol = 'cliente'");
+$stmt->execute([$id]);
+$cliente = $stmt->fetch();
+
+if ($cliente === false) {
+    admin_flash_set('error', 'Ese cliente no existe.');
+    header('Location: usuarios.php');
+    exit;
+}
+
+$stmt = $pdo->prepare(
+    "SELECT r.estado, r.motivo_cancelacion, r.fecha_reserva, c.tipo, c.fecha, c.hora_inicio, c.hora_fin
+     FROM reservas r
+     JOIN clases c ON c.id = r.clase_id
+     WHERE r.usuario_id = ?
+     ORDER BY c.fecha DESC, c.hora_inicio DESC"
+);
+$stmt->execute([$id]);
+$reservas = $stmt->fetchAll();
+
+admin_header('Historial de ' . $cliente['nombre'], $usuario, 'usuarios');
+?>
+
+<a href="usuarios.php" class="text-sm font-bold text-ink/50 hover:text-ink">&larr; Volver a usuarios</a>
+
+<div class="mt-4 mb-8 rounded-2xl bg-white border border-ink/10 p-6">
+  <p class="font-display uppercase text-lg text-ink"><?= htmlspecialchars($cliente['nombre'], ENT_QUOTES, 'UTF-8') ?></p>
+  <p class="text-sm text-ink/60"><?= htmlspecialchars($cliente['email'], ENT_QUOTES, 'UTF-8') ?></p>
+  <p class="text-xs text-ink/40 mt-1">Alta: <?= htmlspecialchars(substr($cliente['fecha_alta'], 0, 10), ENT_QUOTES, 'UTF-8') ?></p>
+</div>
+
+<div class="rounded-2xl bg-white border border-ink/10 overflow-hidden overflow-x-auto">
+  <table class="w-full text-sm">
+    <thead class="bg-ink/5 text-left">
+      <tr>
+        <th class="px-4 py-3 font-bold text-ink/60">Clase</th>
+        <th class="px-4 py-3 font-bold text-ink/60">Estado</th>
+        <th class="px-4 py-3 font-bold text-ink/60">Reservado el</th>
+      </tr>
+    </thead>
+    <tbody>
+      <?php if (empty($reservas)): ?>
+        <tr><td colspan="3" class="px-4 py-6 text-center text-ink/50">Este cliente todavía no tiene reservas.</td></tr>
+      <?php endif; ?>
+      <?php foreach ($reservas as $r): ?>
+        <tr class="border-t border-ink/5">
+          <td class="px-4 py-3">
+            <?= badge_tipo_clase($r['tipo']) ?>
+            <span class="text-ink/60 ml-2"><?= htmlspecialchars($r['fecha'], ENT_QUOTES, 'UTF-8') ?>, <?= substr($r['hora_inicio'], 0, 5) ?>–<?= substr($r['hora_fin'], 0, 5) ?></span>
+          </td>
+          <td class="px-4 py-3">
+            <?= badge_estado_reserva($r['estado']) ?>
+            <?php if (!empty($r['motivo_cancelacion'])): ?>
+              <div class="text-xs text-ink/50 mt-1"><?= htmlspecialchars($r['motivo_cancelacion'], ENT_QUOTES, 'UTF-8') ?></div>
+            <?php endif; ?>
+          </td>
+          <td class="px-4 py-3 text-ink/50 text-xs"><?= htmlspecialchars($r['fecha_reserva'], ENT_QUOTES, 'UTF-8') ?></td>
+        </tr>
+      <?php endforeach; ?>
+    </tbody>
+  </table>
+</div>
+
+<?php admin_footer(); ?>

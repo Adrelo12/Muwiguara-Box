@@ -1,0 +1,121 @@
+/*
+ * Estilos base y utilidades que Tailwind (Play CDN) no puede cubrir,
+ * ya que el CDN solo compila clases de utilidad presentes en el HTML
+ * y no procesa @apply/@layer en hojas externas. Por eso aquí usamos
+ * CSS plano, reutilizando los mismos tokens que assets/js/tailwind-config.js.
+ */
+
+:root {
+  --ink: #0B0B0C;
+  --ink-soft: #17171A;
+  --paper: #F6F5F1;
+  --brand-500: #FF5A1F;
+  --brand-600: #E8440B;
+  --hyrox: #CFFF04;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Compensa el header fijo (h-20) al saltar a un ancla del menú */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--paper);
+}
+
+/* Evita el salto de layout mientras Alpine inicializa los toggles */
+[x-cloak] {
+  display: none !important;
+}
+
+::selection {
+  background-color: var(--brand-500);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--brand-600);
+  border-radius: 999px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--hyrox);
+  outline-offset: 2px;
+}
+
+/* Botones reutilizables (CSS plano, no @apply, por compatibilidad con Play CDN) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.75rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border-radius: 9999px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  white-space: nowrap;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-primary {
+  background-color: var(--brand-500);
+  /* Texto oscuro, no blanco: blanco sobre este naranja da ~3.1:1 de
+     contraste (falla AA, exige 4.5:1). Con --ink da ~6.3:1 — verificado
+     con axe-core, igual que se corrigió en los chips de Horarios. */
+  color: var(--ink);
+  box-shadow: 0 8px 30px -8px rgba(255, 90, 31, 0.55);
+}
+.btn-primary:hover {
+  background-color: var(--brand-600);
+}
+.btn-outline {
+  background-color: transparent;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+}
+.btn-outline:hover {
+  border-color: #fff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Header: sombra/borde sutil solo cuando hay scroll */
+.header-scrolled {
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  background-color: rgba(11, 11, 12, 0.92) !important;
+}
+
+/* Hero */
+.hero-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(11, 11, 12, 0.55) 0%,
+    rgba(11, 11, 12, 0.75) 55%,
+    rgba(11, 11, 12, 0.96) 100%
+  );
+}
+
+.text-outline {
+  -webkit-text-stroke: 1.5px var(--brand-500);
+  color: transparent;
+}
+
+@media (max-width: 767px) {
+  .text-outline {
+    -webkit-text-stroke: 1px var(--brand-500);
+  }
+}
