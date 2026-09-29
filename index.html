@@ -303,19 +303,32 @@
       </div>
 
       <!-- Columna vídeo -->
-      <div class="relative">
+      <div class="relative" x-data="{ cargado: false }">
         <div class="rounded-3xl overflow-hidden border-4 border-ink shadow-2xl aspect-video bg-ink">
-          <!-- Vídeo de la web original; sustituir por vídeo propio del box cuando esté disponible -->
-          <iframe
-            class="w-full h-full"
-            src="https://www.youtube.com/embed/OJ-6YFpcYhQ"
-            title="Entrenamiento en Mugiwara Box"
-            frameborder="0"
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen
-          ></iframe>
+          <!-- Vídeo de YouTube: usa cookies de terceros, así que no se carga hasta
+               que el usuario acepta esa categoría (banner) o pulsa "Cargar vídeo"
+               aquí mismo — conforme a la Guía de Cookies de la AEPD. -->
+          <template x-if="cargado || $store.cookies.terceros">
+            <iframe
+              class="w-full h-full"
+              src="https://www.youtube.com/embed/OJ-6YFpcYhQ"
+              title="Entrenamiento en Mugiwara Box"
+              frameborder="0"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </template>
+          <template x-if="!cargado && !$store.cookies.terceros">
+            <div class="w-full h-full flex flex-col items-center justify-center gap-3 text-center px-6 bg-ink-soft">
+              <span class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-white/60" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.84A1.5 1.5 0 004 4.11v11.78a1.5 1.5 0 002.3 1.27l9.34-5.89a1.5 1.5 0 000-2.54L6.3 2.84z"/></svg>
+              </span>
+              <p class="text-sm text-white/60 font-medium max-w-xs">Este vídeo es de YouTube y usa cookies de terceros.</p>
+              <button type="button" @click="cargado = true" class="btn btn-primary text-xs">Cargar vídeo</button>
+            </div>
+          </template>
         </div>
         <div class="hidden sm:flex absolute -bottom-5 -left-5 items-center gap-2 bg-white rounded-full pl-2 pr-4 py-2 shadow-lg">
           <span class="w-8 h-8 rounded-full bg-brand-500 flex items-center justify-center text-white">
@@ -1328,14 +1341,26 @@
       </div>
 
       <!-- Columna mapa -->
-      <div class="rounded-3xl overflow-hidden border-4 border-white/10 aspect-square lg:aspect-[4/5]">
-        <iframe
-          class="w-full h-full grayscale-[20%] contrast-[1.1]"
-          src="https://www.google.com/maps?q=C%2F%20Siroco%2017%2C%2041702%20Dos%20Hermanas%2C%20Sevilla&output=embed"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          title="Mapa de Mugiwara Box en C/ Siroco 17, Dos Hermanas"
-        ></iframe>
+      <div class="rounded-3xl overflow-hidden border-4 border-white/10 aspect-square lg:aspect-[4/5]" x-data="{ cargado: false }">
+        <!-- Mapa de Google: usa cookies de terceros, mismo criterio que el vídeo de arriba. -->
+        <template x-if="cargado || $store.cookies.terceros">
+          <iframe
+            class="w-full h-full grayscale-[20%] contrast-[1.1]"
+            src="https://www.google.com/maps?q=C%2F%20Siroco%2017%2C%2041702%20Dos%20Hermanas%2C%20Sevilla&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Mapa de Mugiwara Box en C/ Siroco 17, Dos Hermanas"
+          ></iframe>
+        </template>
+        <template x-if="!cargado && !$store.cookies.terceros">
+          <div class="w-full h-full flex flex-col items-center justify-center gap-3 text-center px-6 bg-ink-soft">
+            <span class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center">
+              <svg class="w-5 h-5 text-white/60" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9.69 18.933a.75.75 0 00.62 0c.121-.055 4.653-2.145 7.24-5.29A9 9 0 103.09 13.643c2.587 3.145 7.12 5.235 7.24 5.29zM10 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" clip-rule="evenodd"/></svg>
+            </span>
+            <p class="text-sm text-white/60 font-medium max-w-xs">Este mapa es de Google Maps y usa cookies de terceros.</p>
+            <button type="button" @click="cargado = true" class="btn btn-primary text-xs">Cargar mapa</button>
+          </div>
+        </template>
       </div>
 
     </div>
@@ -1431,7 +1456,11 @@
     </svg>
   </a>
 
-  <!-- ==================== BANNER DE COOKIES ==================== -->
+  <!-- ==================== BANNER DE COOKIES ====================
+       Conforme a la Guía de Cookies de la AEPD (2023): rechazar es tan
+       fácil como aceptar (tres botones al mismo nivel, ningún "Aceptar"
+       destacado por tamaño o color sobre los otros dos), y hay una
+       opción de "Configurar" para elegir por categoría, no solo todo/nada. -->
   <div
     x-data="cookieConsent"
     x-cloak
@@ -1439,17 +1468,52 @@
     x-transition:enter="transition ease-out duration-300"
     x-transition:enter-start="opacity-0 translate-y-4"
     x-transition:enter-end="opacity-100 translate-y-0"
+    role="region"
+    aria-label="Configuración de cookies"
     class="fixed inset-x-0 bottom-0 z-50 bg-ink border-t border-white/10"
   >
-    <div class="mx-auto max-w-7xl px-5 lg:px-8 py-5 flex flex-col sm:flex-row items-center gap-4">
-      <p class="text-sm text-white/70 font-medium flex-1">
-        Usamos cookies propias y de terceros (como YouTube o Google Maps) para que la web funcione
-        correctamente y mejorar tu experiencia.
-        <a href="legal/politica-cookies.html" class="underline hover:text-white transition-colors">Más información</a>.
-      </p>
-      <div class="flex items-center gap-3 shrink-0">
-        <button @click="reject()" class="btn btn-outline text-xs">Solo necesarias</button>
-        <button @click="accept()" class="btn btn-primary text-xs">Aceptar todo</button>
+    <div class="mx-auto max-w-7xl px-5 lg:px-8 py-5">
+      <div class="flex flex-col sm:flex-row items-center gap-4">
+        <p class="text-sm text-white/70 font-medium flex-1">
+          Usamos cookies propias necesarias para que el sitio funcione y, si las aceptas, cookies de
+          terceros (YouTube, Google Maps) para mostrar contenido embebido.
+          <a href="legal/politica-cookies.html" class="underline hover:text-white transition-colors">Más información</a>.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
+          <button type="button" @click="rejectAll()" class="btn btn-outline text-xs">Rechazar todas</button>
+          <button type="button" @click="abrirConfig()" :aria-expanded="mostrarConfig ? 'true' : 'false'" class="btn btn-outline text-xs">Configurar</button>
+          <button type="button" @click="acceptAll()" class="btn btn-primary text-xs">Aceptar todas</button>
+        </div>
+      </div>
+
+      <div x-show="mostrarConfig" class="mt-5 pt-5 border-t border-white/10 space-y-3">
+        <div class="flex items-center justify-between gap-4 rounded-xl bg-ink-soft border border-white/10 p-4">
+          <div>
+            <p class="text-sm font-bold text-white">Necesarias</p>
+            <p class="text-xs text-white/50 mt-0.5">Imprescindibles para el funcionamiento del sitio (por ejemplo, mantener tu sesión iniciada). Siempre activas.</p>
+          </div>
+          <span class="shrink-0 text-xs font-bold text-white/40 uppercase tracking-widish">Siempre activas</span>
+        </div>
+        <div class="flex items-center justify-between gap-4 rounded-xl bg-ink-soft border border-white/10 p-4">
+          <div>
+            <p class="text-sm font-bold text-white">De terceros</p>
+            <p class="text-xs text-white/50 mt-0.5">Permiten mostrar el vídeo de YouTube y el mapa de Google Maps embebidos en la web.</p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            :aria-checked="tercerosTmp ? 'true' : 'false'"
+            aria-label="Activar cookies de terceros"
+            @click="tercerosTmp = !tercerosTmp"
+            class="shrink-0 w-12 h-7 rounded-full transition-colors relative"
+            :class="tercerosTmp ? 'bg-hyrox' : 'bg-white/20'"
+          >
+            <span class="absolute top-1 w-5 h-5 rounded-full bg-white transition-transform" :class="tercerosTmp ? 'translate-x-6' : 'translate-x-1'"></span>
+          </button>
+        </div>
+        <div class="flex justify-end pt-1">
+          <button type="button" @click="guardarConfig()" class="btn btn-primary text-xs">Guardar preferencias</button>
+        </div>
       </div>
     </div>
   </div>

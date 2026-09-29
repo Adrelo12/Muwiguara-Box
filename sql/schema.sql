@@ -35,6 +35,11 @@ CREATE TABLE usuarios (
   -- TINYINT(1) es como MySQL/MariaDB representa un booleano; no existe
   -- un tipo BOOLEAN real, es un alias de TINYINT(1).
   activo         TINYINT(1) NOT NULL DEFAULT 1,
+  -- Derecho de supresión (RGPD): NULL mientras no se ha pedido nada; se
+  -- rellena con la fecha en que el cliente solicita eliminar su cuenta
+  -- desde "Mi perfil". No dispara ningún borrado automático — el admin
+  -- lo revisa y gestiona a mano desde Usuarios (ver README).
+  solicitud_eliminacion DATETIME NULL,
   UNIQUE KEY uq_usuarios_email (email)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

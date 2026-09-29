@@ -31,6 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $email = trim((string) ($_POST['email'] ?? ''));
         $password = (string) ($_POST['password'] ?? '');
         $password2 = (string) ($_POST['password2'] ?? '');
+        $aceptaPrivacidad = isset($_POST['acepta_privacidad']);
 
         if ($nombre === '' || mb_strlen($nombre) > 100) {
             $errores['nombre'] = 'Introduce tu nombre.';
@@ -42,6 +43,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errores['password'] = 'La contraseña debe tener al menos 8 caracteres.';
         } elseif ($password !== $password2) {
             $errores['password2'] = 'Las contraseñas no coinciden.';
+        }
+        // Validado también aquí, no solo con el atributo "required" del
+        // checkbox: alguien podría forzar el POST sin marcarlo.
+        if (!$aceptaPrivacidad) {
+            $errores['privacidad'] = 'Debes aceptar la política de privacidad para crear una cuenta.';
         }
 
         if (empty($errores)) {
@@ -157,6 +163,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <p class="mt-1 text-xs font-semibold text-red-400"><?= htmlspecialchars($errores['password2'], ENT_QUOTES, 'UTF-8') ?></p>
           <?php endif; ?>
         </div>
+
+        <div class="flex items-start gap-3">
+          <input
+            type="checkbox" id="acepta_privacidad" name="acepta_privacidad" required
+            class="mt-1 w-4 h-4 rounded border-white/30 bg-ink text-brand-500 focus:ring-2 focus:ring-brand-500 focus:ring-offset-0"
+          />
+          <label for="acepta_privacidad" class="text-sm text-white/70">
+            He leído y acepto la
+            <a href="../../legal/politica-privacidad.html" target="_blank" rel="noopener" class="font-bold text-white underline hover:text-brand-500 transition-colors">Política de Privacidad</a>.
+          </label>
+        </div>
+        <?php if (!empty($errores['privacidad'])): ?>
+          <p class="text-xs font-semibold text-red-400"><?= htmlspecialchars($errores['privacidad'], ENT_QUOTES, 'UTF-8') ?></p>
+        <?php endif; ?>
 
         <button type="submit" class="btn btn-primary w-full mt-2">Crear cuenta</button>
       </form>

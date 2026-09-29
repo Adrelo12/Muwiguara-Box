@@ -393,31 +393,70 @@ document.addEventListener('alpine:init', () => {
     },
   }));
 
+  // Guardamos la preferencia como {necesarias, terceros, fecha} (no un
+  // simple "sí/no") porque la Guía de Cookies de la AEPD exige poder
+  // rechazar sin perder la posibilidad de aceptar solo una categoría
+  // ("terceros": el vídeo de YouTube y el mapa de Google Maps embebidos).
+  // Se expone en un store de Alpine, no solo en el propio componente del
+  // banner, para que los embeds de vídeo/mapa puedan leerlo y reaccionar
+  // al momento si el usuario cambia su elección — sin recargar la página.
   const COOKIE_CONSENT_KEY = 'mugiwara_cookie_consent';
+
+  function leerConsentimientoGuardado() {
+    try {
+      const guardado = localStorage.getItem(COOKIE_CONSENT_KEY);
+      return guardado ? JSON.parse(guardado) : null;
+    } catch (e) {
+      // Modo privado, localStorage bloqueado, o JSON corrupto de una
+      // versión anterior del banner: tratamos como "todavía sin decidir".
+      return null;
+    }
+  }
+
+  Alpine.store('cookies', {
+    terceros: (leerConsentimientoGuardado() || {}).terceros === true,
+    guardar(terceros) {
+      this.terceros = terceros;
+      try {
+        localStorage.setItem(
+          COOKIE_CONSENT_KEY,
+          JSON.stringify({ necesarias: true, terceros, fecha: new Date().toISOString() })
+        );
+      } catch (e) {
+        // Si no se puede persistir, la preferencia solo dura esta visita
+        // — el banner volverá a salir la próxima vez, no rompe nada.
+      }
+    },
+  });
 
   Alpine.data('cookieConsent', () => ({
     visible: false,
+    mostrarConfig: false,
+    // Estado del interruptor de "terceros" mientras se está configurando,
+    // separado del store real: no se aplica hasta pulsar "Guardar
+    // preferencias" (igual que "Aceptar todas"/"Rechazar todas" tampoco
+    // tocan nada hasta que el usuario pulsa ese botón concreto).
+    tercerosTmp: false,
     init() {
-      try {
-        this.visible = !localStorage.getItem(COOKIE_CONSENT_KEY);
-      } catch (e) {
-        // Modo privado o localStorage bloqueado: mostramos el aviso igualmente.
-        this.visible = true;
-      }
+      this.visible = leerConsentimientoGuardado() === null;
+      this.tercerosTmp = Alpine.store('cookies').terceros;
     },
-    accept() {
-      this.save('all');
+    acceptAll() {
+      this.finalizar(true);
     },
-    reject() {
-      this.save('essential');
+    rejectAll() {
+      this.finalizar(false);
     },
-    save(value) {
-      try {
-        localStorage.setItem(COOKIE_CONSENT_KEY, value);
-      } catch (e) {
-        // Si no se puede persistir, el banner simplemente volverá a salir
-        // la próxima visita — no rompe nada.
-      }
+    abrirConfig() {
+      this.tercerosTmp = Alpine.store('cookies').terceros;
+      this.mostrarConfig = true;
+    },
+    guardarConfig() {
+      this.finalizar(this.tercerosTmp);
+    },
+    finalizar(terceros) {
+      Alpine.store('cookies').guardar(terceros);
+      this.mostrarConfig = false;
       this.visible = false;
     },
   }));

@@ -35,7 +35,8 @@ php/
     index.php                      "Mis reservas": próximas + historial
     calendario.php                  Clases disponibles por día real, con aforo en vivo y botón Apuntarme
     reserva-crear.php, reserva-cancelar.php   Apuntarse (confirma al momento si hay plaza) / cancelar
-    perfil.php                      Editar nombre/email
+    perfil.php                      Editar nombre/email; también "Eliminar mi cuenta" (derecho de supresión RGPD)
+    solicitar-eliminacion.php       Marca solicitud_eliminacion, no borra nada automáticamente
   ui-helpers.php                  Compartido entre admin/ y cliente/: badges, avatares, render_aforo_squares()
   horario-publico.php             Endpoint público (sin login) para los cuadraditos de aforo en la web pública —
                                     solo cuenta plazas, nunca nombres ni iniciales de clientes reales
@@ -46,6 +47,7 @@ sql/
   migrations/
     001_motivo_cancelacion.sql     Añade reservas.motivo_cancelacion (Fase 2) a una BD ya existente
     002_reservas_confirmacion_automatica.sql   Quita el estado 'pendiente' (ver "Confirmación automática de reservas")
+    003_solicitud_eliminacion.sql   Añade usuarios.solicitud_eliminacion (ver "Cumplimiento RGPD/LOPDGDD/LSSICE")
 config/
   config.example.php            Plantilla de configuración (sí se sube a git)
   config.php                    Configuración real con credenciales (NUNCA se sube a git)
@@ -305,6 +307,39 @@ Revertido: dentro de una misma franja horaria, las clases (Wod/Funcional/Open Bo
 
 Probado de extremo a extremo: cliente con 2 reservas futuras (1 confirmada + 1 pendiente) → baja con aviso correcto → ambas pasan a `cancelada` → login bloqueado con el mensaje esperado → reactivado → login vuelve a funcionar. También verificado el filtro de estado y el rechazo de email duplicado en el alta manual.
 
+## Cumplimiento RGPD/LOPDGDD/LSSICE
+
+Al pasar a gestionar datos reales de usuarios (registro, email, historial de reservas), el sitio necesitaba cumplir el RGPD, la LOPDGDD y la LSSICE. Se hizo en cuatro frentes:
+
+### Banner de cookies conforme a la Guía de Cookies de la AEPD (2023)
+
+El banner anterior solo tenía "Aceptar todo" / "Solo necesarias" — no cumplía porque rechazar no era tan fácil como aceptar (el AEPD exige que ambas opciones tengan el mismo peso visual), y no distinguía categorías. Ahora:
+
+- Tres botones al mismo nivel (mismo tamaño, ningún destacado por color agresivo sobre los otros): **"Rechazar todas"**, **"Configurar"** y **"Aceptar todas"**.
+- "Configurar" despliega un panel con dos categorías: **Necesarias** (siempre activas, no se puede desactivar — cookie de sesión y la del propio banner) y **De terceros** (interruptor, afecta a YouTube y Google Maps).
+- El vídeo de YouTube (sección "Cross Training") y el mapa de Google Maps (sección "Ubicación") **no se cargan hasta que aceptas esa categoría**: mientras tanto se muestra una tarjeta con un botón "Cargar vídeo"/"Cargar mapa" que los carga bajo demanda, sin tocar tu preferencia guardada. Implementado con `<template x-if="cargado || $store.cookies.terceros">` en cada embed — un `Alpine.store('cookies')` global (en `assets/js/app.js`) expone la preferencia a cualquier componente de la página, así que aceptar desde el banner carga los embeds al instante en toda la página, sin recargar.
+- La preferencia se guarda en `localStorage` como `{necesarias, terceros, fecha}` (antes era un simple string `"all"`/`"essential"`), bajo la misma clave `mugiwara_cookie_consent`.
+
+**Bug real encontrado y corregido al probarlo en el navegador** (no solo revisado a ojo): el panel de "Configurar" tenía su propio `x-transition` anidado dentro del `x-transition` del banner. Al guardar preferencias, las dos animaciones de salida se disparaban a la vez y Alpine se quedaba con el banner atascado en pantalla (`display: block` aunque el estado interno `visible` ya era `false`) — un problema conocido de Alpine con transiciones anidadas que se cierran en el mismo tick. Solución: quitar el `x-transition` del panel interior (efecto cosmético, no crítico) y dejar solo el de fuera. Verificado con clics reales simulados en el navegador: aceptar, rechazar y configurar+guardar ahora ocultan el banner y persisten la preferencia correctamente, en las cuatro páginas que lo incluyen (`index.html` + las tres de `legal/`).
+
+### Tres páginas legales completas
+
+`legal/aviso-legal.html`, `legal/politica-privacidad.html` y `legal/politica-cookies.html` ya existían como borradores mínimos de una fase anterior (y la de privacidad todavía mencionaba WodBuster como encargado del tratamiento de las reservas — desactualizado desde que WodBuster dejó de usarse). Reescritas con:
+
+- Identificación del titular con marcadores `[PENDIENTE]` explícitos donde falta un dato real (razón social/NIF, email de contacto) — el domicilio y teléfono ya son los reales del box.
+- Política de privacidad con las dos finalidades reales del sitio por separado (formulario de contacto vs. cuenta de usuario/reservas), su base legal correspondiente (consentimiento vs. ejecución contractual), qué datos concretos se guardan (nombre, email, contraseña con hash bcrypt, historial de reservas), los encargados de tratamiento reales (Google Places API para reseñas públicas — sin ceder datos propios — y el proveedor SMTP), plazo de conservación, derechos ARCO-POL con el trámite de la AEPD, y las medidas de seguridad reales (bcrypt, CSRF, nota pendiente de activar HTTPS en el hosting final).
+- Política de cookies con una tabla real de las cookies que se usan (`mugiwara_cookie_consent`, `PHPSESSID`, YouTube, Google Maps), no solo una descripción genérica.
+
+### Casilla obligatoria en el registro
+
+`php/auth/register.php` exige una casilla "He leído y acepto la Política de Privacidad", sin marcar por defecto, con enlace a la página real. Validado **en el backend** (`$_POST['acepta_privacidad']`), no solo con el atributo `required` del HTML — probado forzando el envío del formulario por `curl` sin ese campo: se rechaza con "Debes aceptar la política de privacidad para crear una cuenta." y no se crea la cuenta. No se ha añadido ninguna casilla de marketing/newsletter (no se pidió); si se añade en el futuro, debe ir separada y desmarcada por defecto.
+
+### Derecho de supresión autogestionado
+
+Desde "Mi perfil" (`php/cliente/perfil.php`), sección "Zona de peligro", el cliente puede pedir la eliminación de su cuenta. No se borra nada al momento: `php/cliente/solicitar-eliminacion.php` solo rellena `usuarios.solicitud_eliminacion` con la fecha (columna añadida en `sql/migrations/003_solicitud_eliminacion.sql`), y el admin la ve en `admin/usuarios.php` como un badge "⚠ Baja RGPD solicitada" (las filas con solicitud pendiente suben al principio del listado). El borrado real de los datos lo hace el admin a mano desde ahí, para poder respetar antes cualquier obligación legal pendiente (por ejemplo, una reserva muy reciente) en vez de un borrado automático que podría destruir algo que todavía hace falta conservar.
+
+Probado de extremo a extremo por HTTP con cuentas de prueba (ya borradas): registro rechazado sin la casilla → registro aceptado con la casilla → solicitud de eliminación desde el perfil → el botón cambia a "Ya has solicitado..." → el admin ve el badge con la fecha exacta de la solicitud.
+
 ## Despliegue en hosting compartido
 
 - Sube todo el contenido de esta carpeta tal cual, **incluyendo** `config/config.php` ya relleno (es el único archivo con credenciales — no lo compartas ni lo subas a un repositorio público).
@@ -322,11 +357,11 @@ Contenido de ejemplo o suposiciones que hay que confirmar/sustituir:
 - [ ] **Vídeo de Cross Training**: usa el mismo vídeo de YouTube que la web anterior; sustitúyelo si tienes uno propio. Ya se aplicó el `referrerpolicy` que soluciona el error 153 de reproductor — pendiente de tu confirmación final de que carga bien.
 - [ ] **`php/setup/create-admin.php`**: bórralo (o quítale permisos) antes de publicar en un hosting real — ver sección "Sistema de usuarios y reservas".
 - [ ] **Instagram embebido**: de momento hay galería propia + botón "Seguir en Instagram". Si quieres un feed en vivo, hace falta un widget de terceros (SnapWidget, Elfsight...) o la API de Instagram Graph — dímelo cuando quieras montarlo.
-- [ ] **Páginas legales**: son plantillas estándar. Antes de publicarlas, complétalas con la razón social y NIF reales, y que las revise un asesor legal — estas páginas tienen efectos legales reales.
+- [ ] **Páginas legales**: contenido conforme a RGPD/LOPDGDD/LSSICE (ver "Cumplimiento RGPD/LOPDGDD/LSSICE"), pero con marcadores `[PENDIENTE]` en la razón social, el NIF y el email de contacto. Complétalos y que un asesor legal revise el conjunto antes de publicar — estas páginas tienen efectos legales reales.
 - [ ] **Rendimiento**: Tailwind se carga vía CDN (Play CDN) para poder trabajar sin build. Si quieres apurar Lighthouse al máximo, se puede sustituir por un build estático de Tailwind CLI sin tocar el HTML — el propio `assets/js/tailwind-config.js` ya está preparado para reutilizarse ahí.
 
 ## Notas técnicas a recordar
 
 - El orden de los `<script>` en el `<head>` importa: `app.js` y `reviews.js` van **antes** que el core de Alpine.js (si no, Alpine se autoinicia antes de que existan los componentes y toda la interactividad se rompe — nos pasó una vez).
 - El honeypot anti-spam del formulario de contacto es el campo oculto `website`; si algún día lo tocas, que siga invisible para humanos pero presente en el DOM.
-- El banner de cookies guarda su elección en `localStorage` (clave `mugiwara_cookie_consent`), compartida entre todas las páginas del mismo dominio.
+- El banner de cookies guarda su elección en `localStorage` (clave `mugiwara_cookie_consent`, valor `{necesarias, terceros, fecha}`), compartida entre todas las páginas del mismo dominio, y expuesta a toda la página vía `Alpine.store('cookies')`.

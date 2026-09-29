@@ -38,12 +38,12 @@
     <div class="mx-auto max-w-3xl px-5">
       <span class="text-xs font-bold uppercase tracking-widish text-brand-600">Legal</span>
       <h1 class="font-display uppercase text-3xl sm:text-4xl text-ink mt-2 mb-2">Política de cookies</h1>
-      <p class="text-sm text-ink/50 mb-8">Última actualización: 17 de septiembre de 2026</p>
+      <p class="text-sm text-ink/50 mb-8">Última actualización: 29 de septiembre de 2026</p>
 
       <div class="rounded-xl bg-brand-50 border border-brand-200 p-4 mb-10 text-sm text-brand-800">
         <strong>Nota para el titular del sitio:</strong> plantilla estándar. Revísala si en el futuro
         añades herramientas de analítica o publicidad (Google Analytics, Meta Pixel, etc.), ya que
-        entonces haría falta ampliar esta política y el propio banner de consentimiento.
+        entonces haría falta ampliar esta política, el banner y la tabla de cookies de abajo.
       </div>
 
       <div class="space-y-8 text-ink/80 leading-relaxed">
@@ -58,26 +58,60 @@
 
         <section>
           <h2 class="font-bold text-lg text-ink mb-2">2. Cookies que usamos</h2>
-          <ul class="list-disc pl-6 space-y-2">
-            <li>
-              <strong>Necesarias:</strong> una cookie técnica propia que recuerda tu elección sobre este
-              mismo aviso de cookies, para no volver a mostrártelo en cada visita.
-            </li>
-            <li>
-              <strong>De terceros embebidos:</strong> este sitio incluye contenido de YouTube (vídeo en
-              la sección "Cross Training") y Google Maps (sección "Ubicación"), que pueden instalar sus
-              propias cookies cuando interactúas con ellos, conforme a las políticas de Google.
-            </li>
-          </ul>
+          <div class="overflow-x-auto mt-3">
+            <table class="w-full text-sm border border-ink/10 rounded-xl overflow-hidden">
+              <thead class="bg-ink/5 text-left">
+                <tr>
+                  <th class="px-4 py-3 font-bold text-ink/60">Cookie</th>
+                  <th class="px-4 py-3 font-bold text-ink/60">Tipo</th>
+                  <th class="px-4 py-3 font-bold text-ink/60">Finalidad</th>
+                  <th class="px-4 py-3 font-bold text-ink/60">Duración</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-t border-ink/10">
+                  <td class="px-4 py-3 font-mono text-xs">mugiwara_cookie_consent</td>
+                  <td class="px-4 py-3">Necesaria (propia)</td>
+                  <td class="px-4 py-3">Recuerda tu elección sobre este aviso de cookies, para no volver a mostrártelo en cada visita.</td>
+                  <td class="px-4 py-3">Persistente (hasta que borres los datos del sitio)</td>
+                </tr>
+                <tr class="border-t border-ink/10">
+                  <td class="px-4 py-3 font-mono text-xs">PHPSESSID</td>
+                  <td class="px-4 py-3">Necesaria (propia)</td>
+                  <td class="px-4 py-3">Mantiene tu sesión iniciada si te registras o accedes a tu cuenta de cliente.</td>
+                  <td class="px-4 py-3">De sesión (se borra al cerrar el navegador)</td>
+                </tr>
+                <tr class="border-t border-ink/10">
+                  <td class="px-4 py-3">Cookies de YouTube</td>
+                  <td class="px-4 py-3">De terceros</td>
+                  <td class="px-4 py-3">Instaladas por el vídeo embebido en "Cross Training", conforme a la política de Google/YouTube.</td>
+                  <td class="px-4 py-3">Según política de Google</td>
+                </tr>
+                <tr class="border-t border-ink/10">
+                  <td class="px-4 py-3">Cookies de Google Maps</td>
+                  <td class="px-4 py-3">De terceros</td>
+                  <td class="px-4 py-3">Instaladas por el mapa embebido en "Ubicación", conforme a la política de Google.</td>
+                  <td class="px-4 py-3">Según política de Google</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-3 text-sm text-ink/60">
+            Las cookies de YouTube y Google Maps <strong>no se cargan hasta que las aceptas</strong> (o
+            pulsas el botón "Cargar vídeo"/"Cargar mapa" que aparece en su lugar) — ver el punto 3.
+          </p>
         </section>
 
         <section>
           <h2 class="font-bold text-lg text-ink mb-2">3. Gestionar tu consentimiento</h2>
           <p>
-            Al entrar en el sitio te mostramos un banner donde puedes elegir "Aceptar todo" o "Solo
-            necesarias". Puedes cambiar tu elección en cualquier momento borrando las cookies de este
-            sitio desde la configuración de tu navegador — el banner volverá a aparecer en tu siguiente
-            visita.
+            Al entrar en el sitio te mostramos un banner con tres opciones al mismo nivel: <strong>"Rechazar
+            todas"</strong>, <strong>"Configurar"</strong> (para decidir categoría por categoría) y
+            <strong>"Aceptar todas"</strong>. Mientras no aceptes la categoría de cookies de terceros, el
+            vídeo de YouTube y el mapa de Google Maps se muestran como una tarjeta con un botón para
+            cargarlos bajo demanda, en vez de cargarse automáticamente. Puedes cambiar tu elección en
+            cualquier momento borrando los datos de este sitio desde la configuración de tu navegador —
+            el banner volverá a aparecer en tu siguiente visita.
           </p>
         </section>
 
@@ -85,8 +119,8 @@
           <h2 class="font-bold text-lg text-ink mb-2">4. Cómo desactivar las cookies desde el navegador</h2>
           <p>
             Además de nuestro banner, puedes configurar o bloquear las cookies directamente desde los
-            ajustes de tu navegador (Chrome, Firefox, Safari, Edge). Ten en cuenta que bloquear todas las
-            cookies puede afectar a la visualización del mapa o el vídeo embebidos.
+            ajustes de tu navegador (Chrome, Firefox, Safari, Edge). Ten en cuenta que bloquear las
+            cookies necesarias puede impedir que tu sesión se mantenga iniciada.
           </p>
         </section>
       </div>
@@ -117,17 +151,52 @@
     x-transition:enter="transition ease-out duration-300"
     x-transition:enter-start="opacity-0 translate-y-4"
     x-transition:enter-end="opacity-100 translate-y-0"
+    role="region"
+    aria-label="Configuración de cookies"
     class="fixed inset-x-0 bottom-0 z-50 bg-ink border-t border-white/10"
   >
-    <div class="mx-auto max-w-7xl px-5 py-5 flex flex-col sm:flex-row items-center gap-4">
-      <p class="text-sm text-white/70 font-medium flex-1">
-        Usamos cookies propias y de terceros (como YouTube o Google Maps) para que la web funcione
-        correctamente y mejorar tu experiencia.
-        <a href="politica-cookies.html" class="underline hover:text-white transition-colors">Más información</a>.
-      </p>
-      <div class="flex items-center gap-3 shrink-0">
-        <button @click="reject()" class="btn btn-outline text-xs">Solo necesarias</button>
-        <button @click="accept()" class="btn btn-primary text-xs">Aceptar todo</button>
+    <div class="mx-auto max-w-7xl px-5 py-5">
+      <div class="flex flex-col sm:flex-row items-center gap-4">
+        <p class="text-sm text-white/70 font-medium flex-1">
+          Usamos cookies propias necesarias para que el sitio funcione y, si las aceptas, cookies de
+          terceros (YouTube, Google Maps) para mostrar contenido embebido.
+          <a href="politica-cookies.html" class="underline hover:text-white transition-colors">Más información</a>.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
+          <button type="button" @click="rejectAll()" class="btn btn-outline text-xs">Rechazar todas</button>
+          <button type="button" @click="abrirConfig()" :aria-expanded="mostrarConfig ? 'true' : 'false'" class="btn btn-outline text-xs">Configurar</button>
+          <button type="button" @click="acceptAll()" class="btn btn-primary text-xs">Aceptar todas</button>
+        </div>
+      </div>
+
+      <div x-show="mostrarConfig" class="mt-5 pt-5 border-t border-white/10 space-y-3">
+        <div class="flex items-center justify-between gap-4 rounded-xl bg-ink-soft border border-white/10 p-4">
+          <div>
+            <p class="text-sm font-bold text-white">Necesarias</p>
+            <p class="text-xs text-white/50 mt-0.5">Imprescindibles para el funcionamiento del sitio (por ejemplo, mantener tu sesión iniciada). Siempre activas.</p>
+          </div>
+          <span class="shrink-0 text-xs font-bold text-white/40 uppercase tracking-widish">Siempre activas</span>
+        </div>
+        <div class="flex items-center justify-between gap-4 rounded-xl bg-ink-soft border border-white/10 p-4">
+          <div>
+            <p class="text-sm font-bold text-white">De terceros</p>
+            <p class="text-xs text-white/50 mt-0.5">Permiten mostrar el vídeo de YouTube y el mapa de Google Maps embebidos en la web.</p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            :aria-checked="tercerosTmp ? 'true' : 'false'"
+            aria-label="Activar cookies de terceros"
+            @click="tercerosTmp = !tercerosTmp"
+            class="shrink-0 w-12 h-7 rounded-full transition-colors relative"
+            :class="tercerosTmp ? 'bg-hyrox' : 'bg-white/20'"
+          >
+            <span class="absolute top-1 w-5 h-5 rounded-full bg-white transition-transform" :class="tercerosTmp ? 'translate-x-6' : 'translate-x-1'"></span>
+          </button>
+        </div>
+        <div class="flex justify-end pt-1">
+          <button type="button" @click="guardarConfig()" class="btn btn-primary text-xs">Guardar preferencias</button>
+        </div>
       </div>
     </div>
   </div>

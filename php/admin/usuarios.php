@@ -30,11 +30,11 @@ if ($filtroEstado === 'activos') {
 }
 
 $clientes = $pdo->query(
-    "SELECT id, nombre, email, fecha_alta, activo,
+    "SELECT id, nombre, email, fecha_alta, activo, solicitud_eliminacion,
         (SELECT COUNT(*) FROM reservas WHERE usuario_id = usuarios.id) AS total_reservas
      FROM usuarios
      WHERE rol = 'cliente' $condicion
-     ORDER BY fecha_alta DESC"
+     ORDER BY solicitud_eliminacion IS NULL, fecha_alta DESC"
 )->fetchAll();
 
 admin_header('Usuarios', $usuario, 'usuarios');
@@ -78,6 +78,9 @@ admin_flash_render();
               <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-hyrox/20 text-ink">Activo</span>
             <?php else: ?>
               <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-ink/10 text-ink/70">Inactivo</span>
+            <?php endif; ?>
+            <?php if ($c['solicitud_eliminacion'] !== null): ?>
+              <span class="inline-block mt-1 px-2.5 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700" title="Solicitado el <?= htmlspecialchars($c['solicitud_eliminacion'], ENT_QUOTES, 'UTF-8') ?>">⚠ Baja RGPD solicitada</span>
             <?php endif; ?>
           </td>
           <td class="px-4 py-3 text-right whitespace-nowrap">

@@ -15,7 +15,7 @@ require_once __DIR__ . '/_layout.php';
 $usuario = require_role(['cliente', 'admin']);
 $pdo = get_pdo();
 
-$stmt = $pdo->prepare('SELECT nombre, email FROM usuarios WHERE id = ?');
+$stmt = $pdo->prepare('SELECT nombre, email, solicitud_eliminacion FROM usuarios WHERE id = ?');
 $stmt->execute([$usuario['id']]);
 $datos = $stmt->fetch();
 
@@ -78,6 +78,26 @@ cliente_flash_render();
     </div>
     <button type="submit" class="btn btn-primary">Guardar cambios</button>
   </form>
+
+  <div class="mt-8 rounded-2xl bg-white border border-red-200 p-6">
+    <h2 class="font-display uppercase text-base text-ink mb-2">Zona de peligro</h2>
+    <?php if ($datos['solicitud_eliminacion'] !== null): ?>
+      <p class="text-sm text-ink/60">
+        Ya has solicitado eliminar tu cuenta (<?= htmlspecialchars(substr($datos['solicitud_eliminacion'], 0, 10), ENT_QUOTES, 'UTF-8') ?>).
+        El equipo del box la revisará y eliminará tus datos en breve.
+      </p>
+    <?php else: ?>
+      <p class="text-sm text-ink/60 mb-4">
+        Puedes solicitar la eliminación de tu cuenta y tus datos personales (derecho de supresión).
+        No se borra nada al instante: el equipo del box revisa la solicitud y gestiona el borrado real,
+        respetando cualquier obligación legal pendiente (por ejemplo, una reserva muy reciente).
+      </p>
+      <form method="post" action="solicitar-eliminacion.php" onsubmit="return confirm('¿Solicitar la eliminación de tu cuenta? El equipo del box revisará la solicitud.');">
+        <?= csrf_field() ?>
+        <button type="submit" class="text-sm font-bold text-red-600 hover:text-red-800">Eliminar mi cuenta</button>
+      </form>
+    <?php endif; ?>
+  </div>
 </div>
 
 <?php cliente_footer(); ?>
