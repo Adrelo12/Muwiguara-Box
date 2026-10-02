@@ -30,6 +30,80 @@ function avatar_color(string $seed): string
     return AVATAR_COLORES[crc32($seed) % count(AVATAR_COLORES)];
 }
 
+/** Corona, icono de la insignia de competidor superpuesta en la esquina del avatar (ver .insignia-competidor en style.css). */
+const ICONO_COMPETIDOR_SVG = '<svg viewBox="0 0 24 24" fill="#2a1d00" aria-hidden="true">'
+    . '<path d="M2.5 7.5l5 4.2L12 4l4.5 7.7 5-4.2-2 11H4.5z"/>'
+    . '<rect x="4.5" y="19.5" width="15" height="2.5" rx="1"/>'
+    . '</svg>';
+
+/**
+ * Avatar de un usuario: foto real si tiene (foto_perfil, ruta relativa a
+ * la raíz del proyecto) o iniciales sobre color si no. Única función que
+ * decide esto — cualquier sitio que pinte un avatar (perfil, cuadraditos
+ * de aforo, etc.) debe llamar aquí en vez de repetir la lógica, para que
+ * foto y fallback de iniciales salgan siempre iguales.
+ *
+ * $seedColor permite variar el color del fallback aunque el nombre se
+ * repita (ej. varias reservas del mismo cliente en la fila de aforo).
+ *
+ * $esCompetidor añade el indicador visual de paquete de categoría
+ * competidor: solo la insignia de corona superpuesta (clases
+ * .insignia-competidor/.insignia-competidor-pequena en style.css) — ver
+ * "Funcionalidad 2" en README. Ya no añade borde al avatar: la corona es
+ * el único indicador, a propósito, para no duplicar la señal. Solo tiene
+ * efecto donde se pasa explícitamente a true; el avatar de "Mi perfil"
+ * nunca lo usa porque esa página es siempre sobre uno mismo, no un
+ * listado de apuntados.
+ *
+ * $insigniaPequena usa la variante de 18px de la insignia en vez de la de
+ * 28px — para los avatares "mini" (cuadraditos de aforo en celdas de tabla).
+ */
+function render_avatar(
+    string $nombre,
+    ?string $fotoPerfil,
+    string $tamano,
+    string $texto,
+    string $forma,
+    ?string $seedColor = null,
+    string $claseExtra = '',
+    bool $esCompetidor = false,
+    bool $insigniaPequena = false
+): string {
+    $partesClase = array_filter([$tamano, $forma, $claseExtra]);
+    $clases = implode(' ', $partesClase);
+    $titulo = htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8') . ($esCompetidor ? ' (Competidor)' : '');
+
+    if ($fotoPerfil !== null) {
+        $elemento = '<img src="../../' . htmlspecialchars($fotoPerfil, ENT_QUOTES, 'UTF-8') . '" alt="' . $titulo
+            . '" title="' . $titulo . '" class="' . $clases . ' object-cover shrink-0">';
+    } else {
+        $elemento = '<div class="' . $clases . ' ' . avatar_color($seedColor ?? $nombre)
+            . ' flex items-center justify-center ' . $texto . ' font-bold shrink-0" title="' . $titulo . '">'
+            . htmlspecialchars(avatar_initials($nombre), ENT_QUOTES, 'UTF-8') . '</div>';
+    }
+
+    if (!$esCompetidor) {
+        return $elemento;
+    }
+
+    // Envuelve en un contenedor "relative" propio (en vez de pedirle al
+    // avatar que lo sea) porque <img> no puede tener hijos: el badge
+    // tiene que ser hermano suyo dentro de un contenedor común.
+    $claseInsignia = $insigniaPequena ? 'insignia-competidor-pequena' : 'insignia-competidor';
+
+    return '<span class="relative inline-flex shrink-0">' . $elemento
+        . '<span class="' . $claseInsignia . '" title="Competidor" aria-label="Competidor">'
+        . ICONO_COMPETIDOR_SVG . '</span></span>';
+}
+
+/** Leyenda del indicador de competidor, para pintar una vez por página junto a los cuadraditos de aforo. */
+function leyenda_competidor(): string
+{
+    return '<p class="inline-flex items-center gap-1.5 text-xs text-ink/50">'
+        . '<span class="inline-flex items-center justify-center w-4 h-4 rounded-full p-0.5" style="background: linear-gradient(145deg, #FFE27A, #F2B705);">' . ICONO_COMPETIDOR_SVG . '</span>'
+        . ' = Competidor</p>';
+}
+
 /** Etiqueta de color coherente con los badges de tipo de clase de la web pública. */
 function badge_tipo_clase(string $tipo): string
 {
@@ -60,16 +134,20 @@ function badge_estado_reserva(string $estado): string
  * La fila de "cuadraditos" de aforo, al estilo WodBuster: un cuadrado por
  * plaza. Ocupadas -> iniciales sobre color. Libres -> gris vacío.
  *
- * $mini=true da una versión compacta (para celdas de tabla, donde no cabe
- * la versión grande de la vista de calendario) — cuadraditos más pequeños.
+ * $mini=true da una versión compacta (20px, para celdas de tabla donde no
+ * cabe la versión grande). La versión grande usa .avatar-plaza (44px,
+ * 38px en móvil, ver style.css) — ambas usan la insignia de competidor
+ * "pequeña" (18px/16px): la de 28px queda reservada para avatares de
+ * 80px o más, que hoy no existen en ninguna vista.
  *
- * @param array<int, array{nombre:string, estado:string}> $reservas Ya sin las 'cancelada' (fíltralas antes de llamar).
+ * @param array<int, array{nombre:string, estado:string, foto_perfil?:string|null, categoria?:string|null}> $reservas Ya sin las 'cancelada' (fíltralas antes de llamar).
  */
 function render_aforo_squares(int $aforoMaximo, array $reservas, bool $mini = false): string
 {
-    $tamano = $mini ? 'w-5 h-5' : 'w-7 h-7';
-    $texto = $mini ? 'text-[8px]' : 'text-[10px]';
-    $gap = $mini ? 'gap-1' : 'gap-1.5';
+    $tamano = $mini ? 'w-5 h-5' : 'avatar-plaza';
+    $forma = $mini ? 'rounded' : ''; // avatar-plaza ya trae su propio border-radius
+    $texto = $mini ? 'text-[8px]' : 'text-[14px]';
+    $gap = $mini ? 'gap-1' : 'gap-2';
 
     $html = '<div class="flex flex-wrap ' . $gap . '">';
     $ocupados = 0;
@@ -79,17 +157,22 @@ function render_aforo_squares(int $aforoMaximo, array $reservas, bool $mini = fa
             break; // más reservas activas que aforo (no debería pasar, pero no rompemos el pintado)
         }
         $ocupados++;
-        $color = avatar_color($r['nombre'] . '-' . $ocupados);
 
-        $html .= '<div class="relative ' . $tamano . ' rounded ' . $color
-            . ' flex items-center justify-center ' . $texto . ' font-bold shrink-0" title="'
-            . htmlspecialchars($r['nombre'], ENT_QUOTES, 'UTF-8') . '">'
-            . htmlspecialchars(avatar_initials($r['nombre']), ENT_QUOTES, 'UTF-8')
-            . '</div>';
+        $html .= render_avatar(
+            $r['nombre'],
+            $r['foto_perfil'] ?? null,
+            $tamano,
+            $texto,
+            $forma,
+            $r['nombre'] . '-' . $ocupados,
+            '',
+            ($r['categoria'] ?? null) === 'competidor',
+            true
+        );
     }
 
     for ($i = $ocupados; $i < $aforoMaximo; $i++) {
-        $html .= '<div class="' . $tamano . ' rounded bg-ink/5 border border-ink/10 shrink-0"></div>';
+        $html .= '<div class="' . trim($tamano . ' ' . $forma) . ' bg-ink/5 border border-ink/10 shrink-0"></div>';
     }
 
     return $html . '</div>';
@@ -104,7 +187,12 @@ function agrupar_reservas_por_clase(array $filas): array
 {
     $agrupado = [];
     foreach ($filas as $fila) {
-        $agrupado[(int) $fila['clase_id']][] = ['nombre' => $fila['nombre'], 'estado' => $fila['estado']];
+        $agrupado[(int) $fila['clase_id']][] = [
+            'nombre' => $fila['nombre'],
+            'estado' => $fila['estado'],
+            'foto_perfil' => $fila['foto_perfil'] ?? null,
+            'categoria' => $fila['categoria'] ?? null,
+        ];
     }
     return $agrupado;
 }
@@ -148,4 +236,84 @@ function mensaje_apertura_semana(string $fechaClase): string
 function etiqueta_apertura_semana(string $fechaClase): string
 {
     return 'Se abre el domingo ' . fecha_apertura_semana($fechaClase)->format('d/m');
+}
+
+/** Lunes (00:00) de la semana lunes-sábado que contiene $fecha. */
+function inicio_semana(string $fecha): DateTime
+{
+    $d = new DateTime($fecha);
+    $diaSemana = (int) $d->format('N'); // 1=lunes ... 7=domingo
+    return $d->modify('-' . ($diaSemana - 1) . ' days')->setTime(0, 0);
+}
+
+/**
+ * Cupo semanal de un cliente según su paquete, con acumulación flexible:
+ * el sobrante de una semana sin usar se suma a la siguiente, hasta un
+ * tope de 2x la cuota semanal (para que no se acumule indefinidamente si
+ * el cliente no viene durante un tiempo).
+ *
+ * El cupo de cada semana depende del sobrante de la anterior, así que no
+ * hay forma de calcularlo sin recorrer semana a semana desde que se
+ * asignó el paquete (igual de "recalculado sobre la marcha, no guardado"
+ * que fecha_apertura_semana()) — pero solo hace una consulta: trae todas
+ * las reservas confirmadas desde la asignación y las agrupa por semana en
+ * PHP, así que el coste es una query + aritmética, no N queries.
+ *
+ * Devuelve null si el cliente no tiene paquete, o si su paquete es
+ * ilimitado (sesiones_por_semana NULL) — en ambos casos no hay control de
+ * cupo.
+ *
+ * @return array{cuota:int, disponibles:int, usadas_esta_semana:int}|null
+ */
+function cupo_semanal_paquete(
+    PDO $pdo,
+    int $usuarioId,
+    ?int $sesionesPorSemana,
+    ?string $fechaAsignacion,
+    string $fechaReferencia
+): ?array {
+    if ($sesionesPorSemana === null || $fechaAsignacion === null) {
+        return null;
+    }
+
+    $cuota = $sesionesPorSemana;
+    $tope = $cuota * 2;
+
+    $semanaAsignacion = inicio_semana($fechaAsignacion);
+    $semanaObjetivo = inicio_semana($fechaReferencia);
+
+    $stmt = $pdo->prepare(
+        "SELECT c.fecha FROM reservas r
+         JOIN clases c ON c.id = r.clase_id
+         WHERE r.usuario_id = ? AND r.estado = 'confirmada' AND c.fecha >= ?"
+    );
+    $stmt->execute([$usuarioId, $semanaAsignacion->format('Y-m-d')]);
+
+    $usadasPorSemana = [];
+    foreach ($stmt->fetchAll() as $fila) {
+        $clave = inicio_semana($fila['fecha'])->format('Y-m-d');
+        $usadasPorSemana[$clave] = ($usadasPorSemana[$clave] ?? 0) + 1;
+    }
+
+    $disponiblesSemana = $cuota; // la semana de asignación arranca sin sobrante
+    $semana = clone $semanaAsignacion;
+    $usadasSemana = 0;
+
+    while (true) {
+        $usadasSemana = $usadasPorSemana[$semana->format('Y-m-d')] ?? 0;
+
+        if ($semana->format('Y-m-d') === $semanaObjetivo->format('Y-m-d')) {
+            break;
+        }
+
+        $sobrante = max(0, $disponiblesSemana - $usadasSemana);
+        $disponiblesSemana = min($tope, $sobrante + $cuota);
+        $semana->modify('+7 days');
+    }
+
+    return [
+        'cuota' => $cuota,
+        'disponibles' => max(0, $disponiblesSemana - $usadasSemana),
+        'usadas_esta_semana' => $usadasSemana,
+    ];
 }

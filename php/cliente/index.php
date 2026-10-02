@@ -28,9 +28,40 @@ $hoy = date('Y-m-d');
 $proximas = array_filter($todas, static fn($r) => $r['fecha'] >= $hoy && $r['estado'] !== 'cancelada');
 $historial = array_filter($todas, static fn($r) => $r['fecha'] < $hoy || $r['estado'] === 'cancelada');
 
+// u.paquete_id IS NULL ("sin paquete") y un paquete real con
+// sesiones_por_semana IS NULL ("tarifa Ilimitada") son dos cosas
+// distintas — ver el mismo comentario en reserva-crear.php.
+$stmt = $pdo->prepare(
+    "SELECT u.paquete_id, p.nombre, p.sesiones_por_semana, u.fecha_asignacion_paquete
+     FROM usuarios u LEFT JOIN paquetes p ON p.id = u.paquete_id
+     WHERE u.id = ?"
+);
+$stmt->execute([$usuario['id']]);
+$paquete = $stmt->fetch();
+$cupo = ($paquete !== false && $paquete['paquete_id'] !== null)
+    ? cupo_semanal_paquete(
+        $pdo,
+        $usuario['id'],
+        $paquete['sesiones_por_semana'] !== null ? (int) $paquete['sesiones_por_semana'] : null,
+        $paquete['fecha_asignacion_paquete'],
+        $hoy
+    )
+    : null;
+
 cliente_header('Mis reservas', $usuario, 'reservas');
 cliente_flash_render();
 ?>
+
+<?php if ($paquete !== false && $paquete['paquete_id'] === null): ?>
+  <div class="mb-6 rounded-2xl bg-red-50 border border-red-200 px-5 py-3 text-sm font-semibold text-red-700">
+    Tu cuenta no tiene un paquete asignado, contacta con el box.
+  </div>
+<?php elseif ($cupo !== null): ?>
+  <div class="mb-6 rounded-2xl bg-brand-100/60 border border-brand-500/30 px-5 py-3 text-sm font-semibold text-ink">
+    Te quedan <?= (int) $cupo['disponibles'] ?> sesion<?= $cupo['disponibles'] === 1 ? '' : 'es' ?> disponibles esta semana
+    (paquete <?= htmlspecialchars($paquete['nombre'], ENT_QUOTES, 'UTF-8') ?>).
+  </div>
+<?php endif; ?>
 
 <div class="flex items-center justify-between mb-4">
   <h2 class="font-display uppercase text-lg text-ink">Próximas</h2>

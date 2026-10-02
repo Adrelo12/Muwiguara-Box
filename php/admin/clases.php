@@ -68,8 +68,10 @@ $reservasPorClase = [];
 if ($idsClases !== []) {
     $marcadores = implode(',', array_fill(0, count($idsClases), '?'));
     $stmt = $pdo->prepare(
-        "SELECT r.clase_id, r.estado, u.nombre
-         FROM reservas r JOIN usuarios u ON u.id = r.usuario_id
+        "SELECT r.clase_id, r.estado, u.nombre, u.foto_perfil, p.categoria
+         FROM reservas r
+         JOIN usuarios u ON u.id = r.usuario_id
+         LEFT JOIN paquetes p ON p.id = u.paquete_id
          WHERE r.clase_id IN ($marcadores) AND r.estado = 'confirmada'"
     );
     $stmt->execute($idsClases);
@@ -96,6 +98,8 @@ function admin_clases_query(string $fecha, string $tipo): string
 admin_header('Clases', $usuario, 'clases');
 admin_flash_render();
 ?>
+
+<div class="flex justify-end mb-2"><?= leyenda_competidor() ?></div>
 
 <!-- Selector de día: próximos 14 días reales, con punto de "hoy"
      independiente del resaltado de "seleccionado" (mismo patrón que

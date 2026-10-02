@@ -45,8 +45,10 @@ $reservasPorClase = [];
 if ($idsClases !== []) {
     $marcadores = implode(',', array_fill(0, count($idsClases), '?'));
     $stmt = $pdo->prepare(
-        "SELECT r.clase_id, r.estado, u.nombre
-         FROM reservas r JOIN usuarios u ON u.id = r.usuario_id
+        "SELECT r.clase_id, r.estado, u.nombre, u.foto_perfil, p.categoria
+         FROM reservas r
+         JOIN usuarios u ON u.id = r.usuario_id
+         LEFT JOIN paquetes p ON p.id = u.paquete_id
          WHERE r.clase_id IN ($marcadores) AND r.estado != 'cancelada'"
     );
     $stmt->execute($idsClases);
@@ -71,7 +73,10 @@ admin_flash_render();
 
 <div class="flex items-center justify-between mb-4">
   <h2 class="font-display uppercase text-lg text-ink">Próximas clases</h2>
-  <a href="clases.php" class="text-sm font-bold text-brand-600 hover:text-brand-700">Ver todas &rarr;</a>
+  <div class="flex items-center gap-4">
+    <?= leyenda_competidor() ?>
+    <a href="clases.php" class="text-sm font-bold text-brand-600 hover:text-brand-700">Ver todas &rarr;</a>
+  </div>
 </div>
 
 <div class="rounded-2xl bg-white border border-ink/10 overflow-hidden">

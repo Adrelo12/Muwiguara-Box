@@ -61,8 +61,10 @@ if ($idsClases !== []) {
     $marcadores = implode(',', array_fill(0, count($idsClases), '?'));
 
     $stmt = $pdo->prepare(
-        "SELECT r.clase_id, r.estado, u.nombre
-         FROM reservas r JOIN usuarios u ON u.id = r.usuario_id
+        "SELECT r.clase_id, r.estado, u.nombre, u.foto_perfil, p.categoria
+         FROM reservas r
+         JOIN usuarios u ON u.id = r.usuario_id
+         LEFT JOIN paquetes p ON p.id = u.paquete_id
          WHERE r.clase_id IN ($marcadores) AND r.estado != 'cancelada'"
     );
     $stmt->execute($idsClases);
@@ -81,6 +83,8 @@ if ($idsClases !== []) {
 cliente_header('Calendario de clases', $usuario, 'calendario');
 cliente_flash_render();
 ?>
+
+<div class="flex justify-end mb-2"><?= leyenda_competidor() ?></div>
 
 <!-- Selector de día -->
 <div class="flex gap-2 overflow-x-auto pb-2 mb-4">

@@ -18,9 +18,11 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="../assets/js/tailwind-config.js"></script>
   <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/animaciones.css" />
 
   <script defer src="../assets/js/app.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script defer src="../assets/js/animaciones.js"></script>
 </head>
 <body class="bg-paper text-ink antialiased">
 
@@ -37,17 +39,17 @@
   <main class="py-16">
     <div class="mx-auto max-w-3xl px-5">
       <span class="text-xs font-bold uppercase tracking-widish text-brand-600">Legal</span>
-      <h1 class="font-display uppercase text-3xl sm:text-4xl text-ink mt-2 mb-2">Política de cookies</h1>
+      <h1 class="font-display uppercase text-3xl sm:text-4xl text-ink mt-2 mb-2 texto-animado">Política de cookies</h1>
       <p class="text-sm text-ink/50 mb-8">Última actualización: 29 de septiembre de 2026</p>
 
-      <div class="rounded-xl bg-brand-50 border border-brand-200 p-4 mb-10 text-sm text-brand-800">
+      <div class="rounded-xl bg-brand-50 border border-brand-200 p-4 mb-10 text-sm text-brand-800 reveal">
         <strong>Nota para el titular del sitio:</strong> plantilla estándar. Revísala si en el futuro
         añades herramientas de analítica o publicidad (Google Analytics, Meta Pixel, etc.), ya que
         entonces haría falta ampliar esta política, el banner y la tabla de cookies de abajo.
       </div>
 
       <div class="space-y-8 text-ink/80 leading-relaxed">
-        <section>
+        <section class="reveal" data-retraso="0">
           <h2 class="font-bold text-lg text-ink mb-2">1. ¿Qué son las cookies?</h2>
           <p>
             Las cookies son pequeños archivos que un sitio web guarda en tu navegador para recordar
@@ -56,7 +58,7 @@
           </p>
         </section>
 
-        <section>
+        <section class="reveal" data-retraso="80">
           <h2 class="font-bold text-lg text-ink mb-2">2. Cookies que usamos</h2>
           <div class="overflow-x-auto mt-3">
             <table class="w-full text-sm border border-ink/10 rounded-xl overflow-hidden">
@@ -102,7 +104,7 @@
           </p>
         </section>
 
-        <section>
+        <section class="reveal" data-retraso="0">
           <h2 class="font-bold text-lg text-ink mb-2">3. Gestionar tu consentimiento</h2>
           <p>
             Al entrar en el sitio te mostramos un banner con tres opciones al mismo nivel: <strong>"Rechazar
@@ -115,7 +117,7 @@
           </p>
         </section>
 
-        <section>
+        <section class="reveal" data-retraso="80">
           <h2 class="font-bold text-lg text-ink mb-2">4. Cómo desactivar las cookies desde el navegador</h2>
           <p>
             Además de nuestro banner, puedes configurar o bloquear las cookies directamente desde los

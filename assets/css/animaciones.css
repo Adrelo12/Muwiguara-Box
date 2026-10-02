@@ -1,0 +1,115 @@
+/* ============================= */
+/* REVEAL AL HACER SCROLL */
+/* ============================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-izquierda { transform: translateX(-60px); }
+.reveal-izquierda.visible { transform: translateX(0); }
+
+.reveal-derecha { transform: translateX(60px); }
+.reveal-derecha.visible { transform: translateX(0); }
+
+.reveal-escala { transform: scale(0.85); }
+.reveal-escala.visible { transform: scale(1); }
+
+/* ============================= */
+/* TEXTO ANIMADO PALABRA A PALABRA */
+/* ============================= */
+.texto-animado .palabra {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(100%) rotate(4deg);
+  transition: opacity 1.2s ease, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.texto-animado.visible .palabra {
+  opacity: 1;
+  transform: translateY(0) rotate(0deg);
+}
+
+/* ============================= */
+/* BOTONES MAGNÉTICOS */
+/* ============================= */
+.boton-magnetico {
+  position: relative;
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.boton-magnetico span {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================= */
+/* IMÁGENES CON REVEAL EN HOVER */
+/* ============================= */
+.imagen-reveal {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.imagen-reveal img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.15);
+  transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.imagen-reveal:hover img {
+  transform: scale(1);
+}
+
+.imagen-reveal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transform: scaleY(1);
+  transform-origin: bottom;
+  transition: transform 1.2s cubic-bezier(0.83, 0, 0.17, 1);
+  pointer-events: none;
+}
+
+.imagen-reveal.animada::after {
+  transform: scaleY(0);
+}
+
+/* ============================= */
+/* CONTADORES ANIMADOS */
+/* ============================= */
+.contador {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================= */
+/* SCROLL SUAVE GLOBAL */
+/* ============================= */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal, .texto-animado .palabra, .boton-magnetico, .imagen-reveal img {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

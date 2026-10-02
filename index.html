@@ -45,6 +45,7 @@
 
   <!-- Estilos propios -->
   <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animaciones.css" />
 
   <!--
     Alpine.js: los scripts que registran componentes (Alpine.data) van SIEMPRE
@@ -57,6 +58,9 @@
   <script defer src="assets/js/app.js"></script>
   <script defer src="assets/js/reviews.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <!-- Animaciones: va al final para que, al ejecutarse en DOMContentLoaded,
+       los elementos ya renderizados por Alpine (x-for de FAQ, etc.) existan. -->
+  <script defer src="assets/js/animaciones.js"></script>
 
   <!-- Schema.org: negocio local (datos reales) -->
   <!--
@@ -142,7 +146,7 @@
             x-text="cuentaLabel"
             class="text-sm font-bold text-white/90 hover:text-hyrox transition-colors"
           ></a>
-          <a href="#contacto" class="btn btn-primary text-xs">Apúntate ahora</a>
+          <a href="#contacto" class="btn btn-primary text-xs boton-magnetico">Apúntate ahora</a>
         </div>
 
         <!-- Botón menú móvil -->
@@ -190,7 +194,7 @@
         >
           <span x-text="cuentaLabel"></span> →
         </a>
-        <a @click="closeMobile()" href="#contacto" class="btn btn-primary w-full mt-3">Apúntate ahora</a>
+        <a @click="closeMobile()" href="#contacto" class="btn btn-primary w-full mt-3 boton-magnetico">Apúntate ahora</a>
       </div>
     </div>
   </header>
@@ -213,28 +217,28 @@
 
     <div class="relative z-10 w-full mx-auto max-w-7xl px-5 lg:px-8 pb-24 pt-40">
       <!-- Eyebrow -->
-      <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 rounded-full px-4 py-1.5 mb-6">
+      <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 rounded-full px-4 py-1.5 mb-6 reveal" data-retraso="0">
         <span class="w-2 h-2 rounded-full bg-hyrox"></span>
         <span class="text-xs font-bold tracking-widish uppercase text-white">CrossFit · Funcional · Hyrox</span>
       </div>
 
-      <h1 class="font-display uppercase text-white leading-[0.95] text-5xl sm:text-6xl lg:text-8xl tracking-tightest max-w-4xl">
+      <h1 class="font-display uppercase text-white leading-[0.95] text-5xl sm:text-6xl lg:text-8xl tracking-tightest max-w-4xl texto-animado">
         Forjando <span class="text-brand-500">atletas</span> de élite
       </h1>
 
-      <p class="mt-6 max-w-xl text-base sm:text-lg text-white/80 font-medium">
+      <p class="mt-6 max-w-xl text-base sm:text-lg text-white/80 font-medium reveal" data-retraso="120">
         El box de CrossFit de Dos Hermanas donde te preparamos, además, para competir en
         <span class="text-hyrox font-bold">Hyrox</span>. Comunidad real, coaches certificados
         y entrenamientos que cambian tu físico y tu cabeza.
       </p>
 
-      <div class="mt-10 flex flex-col sm:flex-row gap-4">
-        <a href="#contacto" class="btn btn-primary">Clase de prueba gratis</a>
+      <div class="mt-10 flex flex-col sm:flex-row gap-4 reveal" data-retraso="220">
+        <a href="#contacto" class="btn btn-primary boton-magnetico">Clase de prueba gratis</a>
         <a href="#horarios" class="btn btn-outline">Ver horarios</a>
       </div>
 
       <!-- Info rápida -->
-      <div class="mt-14 flex flex-wrap items-center gap-x-8 gap-y-3 text-white/70 text-sm font-semibold">
+      <div class="mt-14 flex flex-wrap items-center gap-x-8 gap-y-3 text-white/70 text-sm font-semibold reveal" data-retraso="320">
         <a href="https://maps.google.com/?q=Calle+Siroco+17,+41702+Dos+Hermanas,+Sevilla" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-white transition-colors">
           <svg class="w-4 h-4 text-brand-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9.69 18.933a.75.75 0 00.62 0c.121-.055 4.653-2.145 7.24-5.29A9 9 0 103.09 13.643c2.587 3.145 7.12 5.235 7.24 5.29zM10 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" clip-rule="evenodd"/></svg>
           C/ Siroco 17, Dos Hermanas
@@ -264,9 +268,9 @@
     <div class="mx-auto max-w-7xl px-5 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
       <!-- Columna texto -->
-      <div>
+      <div class="reveal reveal-izquierda">
         <span class="inline-block text-xs font-bold tracking-widish uppercase text-brand-600 mb-3">Metodología</span>
-        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-ink">
+        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-ink texto-animado">
           ¿Qué es el <span class="text-brand-500">Cross Training</span>?
         </h2>
 
@@ -277,7 +281,7 @@
         </p>
 
         <!-- Bloque destacado Hyrox -->
-        <div class="mt-8 rounded-2xl bg-ink p-6 sm:p-7 relative overflow-hidden">
+        <div class="mt-8 rounded-2xl bg-ink p-6 sm:p-7 relative overflow-hidden reveal" data-retraso="120">
           <div class="absolute -top-10 -right-10 w-40 h-40 bg-hyrox/10 rounded-full blur-2xl pointer-events-none"></div>
           <div class="relative flex items-start gap-4">
             <div class="shrink-0 w-12 h-12 rounded-xl bg-hyrox/15 border border-hyrox/30 flex items-center justify-center">
@@ -287,7 +291,7 @@
             </div>
             <div>
               <div class="flex items-center gap-2 flex-wrap">
-                <h3 class="font-display uppercase text-xl tracking-widish text-white">Hyrox</h3>
+                <h3 class="font-display uppercase text-xl tracking-widish text-white texto-animado">Hyrox</h3>
                 <span class="text-[10px] font-bold uppercase tracking-widish bg-hyrox text-ink px-2 py-0.5 rounded-full">Nuestro plus</span>
               </div>
               <p class="mt-2 text-sm text-white/70 font-medium">
@@ -299,11 +303,11 @@
           </div>
         </div>
 
-        <a href="#contacto" class="btn btn-primary mt-9">Apúntate ahora</a>
+        <a href="#contacto" class="btn btn-primary mt-9 boton-magnetico">Apúntate ahora</a>
       </div>
 
       <!-- Columna vídeo -->
-      <div class="relative" x-data="{ cargado: false }">
+      <div class="relative reveal reveal-derecha" x-data="{ cargado: false }">
         <div class="rounded-3xl overflow-hidden border-4 border-ink shadow-2xl aspect-video bg-ink">
           <!-- Vídeo de YouTube: usa cookies de terceros, así que no se carga hasta
                que el usuario acepta esa categoría (banner) o pulsa "Cargar vídeo"
@@ -357,7 +361,7 @@
     <div class="mx-auto max-w-7xl px-5 lg:px-8">
       <div class="max-w-2xl mx-auto text-center">
         <span class="inline-block text-xs font-bold tracking-widish uppercase text-hyrox mb-3">El equipo</span>
-        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-white">
+        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-white texto-animado">
           Coaches que te van a exigir el <span class="text-brand-500">110%</span>
         </h2>
         <p class="mt-6 text-lg text-white/70 font-medium">
@@ -369,8 +373,8 @@
       <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-3xl mx-auto">
 
         <!-- Coach: Jose Fernando -->
-        <article class="rounded-2xl bg-ink-soft border border-white/10 overflow-hidden">
-          <div class="aspect-[4/5] relative overflow-hidden bg-gradient-to-br from-ink to-brand-900 flex items-center justify-center">
+        <article class="rounded-2xl bg-ink-soft border border-white/10 overflow-hidden reveal reveal-izquierda" data-retraso="0">
+          <div class="aspect-[4/5] relative overflow-hidden bg-gradient-to-br from-ink to-brand-900 flex items-center justify-center imagen-reveal">
             <span class="font-display text-8xl text-white/10 select-none">JF</span>
             <!-- TODO: sustituir por foto real -->
             <img
@@ -382,7 +386,7 @@
             />
           </div>
           <div class="p-6">
-            <h3 class="font-display uppercase text-xl tracking-widish text-white">Jose Fernando</h3>
+            <h3 class="font-display uppercase text-xl tracking-widish text-white texto-animado">Jose Fernando</h3>
             <!-- Especialidad de ejemplo: confirmar certificaciones reales con el box -->
             <p class="mt-1 text-xs font-bold uppercase tracking-widish text-brand-500">Coach fundador · CrossFit L2 · Hyrox Coach</p>
             <p class="mt-4 text-sm text-white/70 font-medium">
@@ -392,8 +396,8 @@
         </article>
 
         <!-- Coach: Iván -->
-        <article class="rounded-2xl bg-ink-soft border border-white/10 overflow-hidden">
-          <div class="aspect-[4/5] relative overflow-hidden bg-gradient-to-br from-ink to-hyrox-dark/40 flex items-center justify-center">
+        <article class="rounded-2xl bg-ink-soft border border-white/10 overflow-hidden reveal reveal-derecha" data-retraso="150">
+          <div class="aspect-[4/5] relative overflow-hidden bg-gradient-to-br from-ink to-hyrox-dark/40 flex items-center justify-center imagen-reveal">
             <span class="font-display text-8xl text-white/10 select-none">IV</span>
             <!-- TODO: sustituir por foto real -->
             <img
@@ -405,7 +409,7 @@
             />
           </div>
           <div class="p-6">
-            <h3 class="font-display uppercase text-xl tracking-widish text-white">Iván</h3>
+            <h3 class="font-display uppercase text-xl tracking-widish text-white texto-animado">Iván</h3>
             <!-- Especialidad de ejemplo: confirmar certificaciones reales con el box -->
             <p class="mt-1 text-xs font-bold uppercase tracking-widish text-brand-500">Coach · CrossFit L1 · Halterofilia</p>
             <p class="mt-4 text-sm text-white/70 font-medium">
@@ -423,7 +427,7 @@
     <div class="mx-auto max-w-7xl px-5 lg:px-8">
       <div class="max-w-2xl mx-auto text-center">
         <span class="inline-block text-xs font-bold tracking-widish uppercase text-brand-600 mb-3">Actividades</span>
-        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-ink">
+        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-ink texto-animado">
           Cuatro formas de entrenar
         </h2>
         <p class="mt-6 text-lg text-ink/70 font-medium">
@@ -434,7 +438,7 @@
       <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
         <!-- Wod -->
-        <div class="rounded-2xl bg-white border border-ink/10 p-6 flex flex-col">
+        <div class="rounded-2xl bg-white border border-ink/10 p-6 flex flex-col reveal" data-retraso="0">
           <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center">
             <svg class="w-6 h-6 text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <rect x="2" y="9" width="3" height="6" rx="1"/>
@@ -444,7 +448,7 @@
               <rect x="15.5" y="7" width="2" height="10" rx="1"/>
             </svg>
           </div>
-          <h3 class="mt-5 font-display uppercase text-lg tracking-widish text-ink">Wod</h3>
+          <h3 class="mt-5 font-display uppercase text-lg tracking-widish text-ink texto-animado">Wod</h3>
           <p class="mt-2 text-sm text-ink/70 font-medium flex-1">
             El entrenamiento diario de CrossFit: fuerza, gimnasia y cardio combinados en una
             clase dirigida que cambia cada día.
@@ -455,13 +459,13 @@
         </div>
 
         <!-- Funcional -->
-        <div class="rounded-2xl bg-white border border-ink/10 p-6 flex flex-col">
+        <div class="rounded-2xl bg-white border border-ink/10 p-6 flex flex-col reveal" data-retraso="100">
           <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center">
             <svg class="w-6 h-6 text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 12h4l2-6 4 12 2-6h6"/>
             </svg>
           </div>
-          <h3 class="mt-5 font-display uppercase text-lg tracking-widish text-ink">Funcional</h3>
+          <h3 class="mt-5 font-display uppercase text-lg tracking-widish text-ink texto-animado">Funcional</h3>
           <p class="mt-2 text-sm text-ink/70 font-medium flex-1">
             Fuerza y resistencia con movimientos naturales del cuerpo, sin la exigencia técnica
             de la halterofilia olímpica.
@@ -472,14 +476,14 @@
         </div>
 
         <!-- Open Box -->
-        <div class="rounded-2xl bg-white border border-ink/10 p-6 flex flex-col">
+        <div class="rounded-2xl bg-white border border-ink/10 p-6 flex flex-col reveal" data-retraso="200">
           <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center">
             <svg class="w-6 h-6 text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="4" y="11" width="16" height="9" rx="2"/>
               <path d="M8 11V7a4 4 0 018 0"/>
             </svg>
           </div>
-          <h3 class="mt-5 font-display uppercase text-lg tracking-widish text-ink">Open Box</h3>
+          <h3 class="mt-5 font-display uppercase text-lg tracking-widish text-ink texto-animado">Open Box</h3>
           <p class="mt-2 text-sm text-ink/70 font-medium flex-1">
             Horario libre para entrenar por tu cuenta, repetir el WOD del día o trabajar tus
             puntos débiles con el material a tu disposición.
@@ -490,13 +494,13 @@
         </div>
 
         <!-- Hybrid -->
-        <div class="rounded-2xl bg-ink border border-ink p-6 flex flex-col">
+        <div class="rounded-2xl bg-ink border border-ink p-6 flex flex-col reveal" data-retraso="300">
           <div class="w-12 h-12 rounded-xl bg-hyrox/15 border border-hyrox/30 flex items-center justify-center">
             <svg class="w-6 h-6 text-hyrox" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" />
             </svg>
           </div>
-          <h3 class="mt-5 font-display uppercase text-lg tracking-widish text-white">Hybrid</h3>
+          <h3 class="mt-5 font-display uppercase text-lg tracking-widish text-white texto-animado">Hybrid</h3>
           <p class="mt-2 text-sm text-white/70 font-medium flex-1">
             Carrera y estaciones funcionales al estilo Hyrox: la preparación específica para
             competir en carreras de fitness híbridas.
@@ -515,7 +519,7 @@
     <div class="mx-auto max-w-7xl px-5 lg:px-8">
       <div class="max-w-2xl mx-auto text-center">
         <span class="inline-block text-xs font-bold tracking-widish uppercase text-hyrox mb-3">Horarios</span>
-        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-white">
+        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-white texto-animado">
           Encuentra tu clase
         </h2>
         <p class="mt-6 text-lg text-white/70 font-medium">
@@ -525,28 +529,28 @@
 
       <!-- Mini explicación de cada tipo de clase, para quien no conoce el CrossFit -->
       <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
-        <div class="rounded-xl bg-ink-soft border border-white/10 p-4">
+        <div class="rounded-xl bg-ink-soft border border-white/10 p-4 reveal" data-retraso="0">
           <div class="w-9 h-9 rounded-full bg-brand-500 flex items-center justify-center text-white">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="9" width="3" height="6" rx="1"/><rect x="19" y="9" width="3" height="6" rx="1"/><line x1="5" y1="12" x2="19" y2="12"/><rect x="6.5" y="7" width="2" height="10" rx="1"/><rect x="15.5" y="7" width="2" height="10" rx="1"/></svg>
           </div>
           <p class="mt-3 text-sm font-bold text-white">Wod</p>
           <p class="mt-1 text-xs text-white/50">Fuerza, gimnasia y cardio combinados.</p>
         </div>
-        <div class="rounded-xl bg-ink-soft border border-white/10 p-4">
+        <div class="rounded-xl bg-ink-soft border border-white/10 p-4 reveal" data-retraso="100">
           <div class="w-9 h-9 rounded-full bg-brand-100 flex items-center justify-center text-brand-700">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>
           </div>
           <p class="mt-3 text-sm font-bold text-white">Funcional</p>
           <p class="mt-1 text-xs text-white/50">Movimientos naturales, sin técnica avanzada.</p>
         </div>
-        <div class="rounded-xl bg-ink-soft border border-white/10 p-4">
+        <div class="rounded-xl bg-ink-soft border border-white/10 p-4 reveal" data-retraso="200">
           <div class="w-9 h-9 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0"/></svg>
           </div>
           <p class="mt-3 text-sm font-bold text-white">Open Box</p>
           <p class="mt-1 text-xs text-white/50">Entrena libre a tu ritmo con el material del box.</p>
         </div>
-        <div class="rounded-xl bg-ink-soft border border-white/10 p-4">
+        <div class="rounded-xl bg-ink-soft border border-white/10 p-4 reveal" data-retraso="300">
           <div class="w-9 h-9 rounded-full bg-hyrox flex items-center justify-center text-ink">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
           </div>
@@ -635,7 +639,7 @@
         </div>
 
         <!-- Vista por día: timeline vertical (móvil y desktop por defecto) -->
-        <div x-show="!weekView" class="mt-8 max-w-2xl mx-auto">
+        <div x-show="!weekView" class="mt-8 max-w-2xl mx-auto reveal">
           <template x-if="currentDay && currentDay.closed">
             <div class="text-center py-16 rounded-2xl bg-ink-soft border border-white/10">
               <p class="font-display uppercase text-2xl text-white/40">Cerrado</p>
@@ -697,7 +701,7 @@
         </div>
 
         <!-- Vista semana completa (solo desktop, grid con hover por columna) -->
-        <div x-show="weekView" class="hidden lg:block mt-6 overflow-x-auto">
+        <div x-show="weekView" class="hidden lg:block mt-6 overflow-x-auto reveal">
           <div class="min-w-[900px] grid" style="grid-template-columns: 90px repeat(6, 1fr);">
             <div></div>
             <template x-for="day in DAYS.filter((d) => !d.closed)" :key="day.id">
@@ -747,7 +751,7 @@
     <div class="mx-auto max-w-7xl px-5 lg:px-8">
       <div class="max-w-2xl mx-auto text-center">
         <span class="inline-block text-xs font-bold tracking-widish uppercase text-brand-600 mb-3">Tarifas</span>
-        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-ink">
+        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-ink texto-animado">
           Elige tu plan
         </h2>
         <p class="mt-6 text-lg text-ink/70 font-medium">
@@ -777,26 +781,26 @@
 
         <!-- Bloque Mensuales -->
         <div x-show="planTab === 'mensual'" class="lg:!block">
-          <h3 class="font-display uppercase text-2xl tracking-widish text-ink text-center lg:text-left">Mensuales</h3>
+          <h3 class="font-display uppercase text-2xl tracking-widish text-ink text-center lg:text-left texto-animado">Mensuales</h3>
           <p class="text-sm text-ink/50 font-medium text-center lg:text-left mt-1">Acceso general al box</p>
 
           <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div class="rounded-2xl bg-white border border-ink/10 p-6">
+            <div class="rounded-2xl bg-white border border-ink/10 p-6 reveal" data-retraso="0">
               <p class="text-sm font-bold text-ink/60">2 días/semana</p>
               <p class="mt-3 font-display text-4xl text-ink">40<span class="text-xl">€</span></p>
               <p class="text-xs text-ink/40 font-semibold">/mes</p>
             </div>
-            <div class="rounded-2xl bg-white border border-ink/10 p-6">
+            <div class="rounded-2xl bg-white border border-ink/10 p-6 reveal" data-retraso="100">
               <p class="text-sm font-bold text-ink/60">3 días/semana</p>
               <p class="mt-3 font-display text-4xl text-ink">50<span class="text-xl">€</span></p>
               <p class="text-xs text-ink/40 font-semibold">/mes</p>
             </div>
-            <div class="rounded-2xl bg-white border-2 border-brand-200 p-6">
+            <div class="rounded-2xl bg-white border-2 border-brand-200 p-6 reveal" data-retraso="200">
               <p class="text-sm font-bold text-ink/60">4 días/semana</p>
               <p class="mt-3 font-display text-4xl text-ink">55<span class="text-xl">€</span></p>
               <p class="text-xs text-ink/40 font-semibold">/mes</p>
             </div>
-            <div class="rounded-2xl bg-ink p-6 shadow-brand relative overflow-hidden">
+            <div class="rounded-2xl bg-ink p-6 shadow-brand relative overflow-hidden reveal" data-retraso="300">
               <span class="inline-block text-[10px] font-bold uppercase tracking-widish bg-brand-500 text-ink px-2.5 py-1 rounded-full">Acceso total</span>
               <p class="mt-4 text-sm font-bold text-white/70">Ilimitada</p>
               <p class="mt-1 font-display text-4xl text-white">65<span class="text-xl">€</span></p>
@@ -807,26 +811,26 @@
 
         <!-- Bloque Competidores -->
         <div x-show="planTab === 'competidores'" class="lg:!block mt-14">
-          <h3 class="font-display uppercase text-2xl tracking-widish text-ink text-center lg:text-left">Competidores</h3>
+          <h3 class="font-display uppercase text-2xl tracking-widish text-ink text-center lg:text-left texto-animado">Competidores</h3>
           <p class="text-sm text-ink/50 font-medium text-center lg:text-left mt-1">Para quien entrena para competir</p>
 
           <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div class="rounded-2xl bg-white border border-ink/10 p-6">
+            <div class="rounded-2xl bg-white border border-ink/10 p-6 reveal" data-retraso="0">
               <p class="text-sm font-bold text-ink/60">2 días/semana</p>
               <p class="mt-3 font-display text-4xl text-ink">50<span class="text-xl">€</span></p>
               <p class="text-xs text-ink/40 font-semibold">/mes</p>
             </div>
-            <div class="rounded-2xl bg-white border border-ink/10 p-6">
+            <div class="rounded-2xl bg-white border border-ink/10 p-6 reveal" data-retraso="100">
               <p class="text-sm font-bold text-ink/60">3 días/semana</p>
               <p class="mt-3 font-display text-4xl text-ink">60<span class="text-xl">€</span></p>
               <p class="text-xs text-ink/40 font-semibold">/mes</p>
             </div>
-            <div class="rounded-2xl bg-white border-2 border-hyrox/40 p-6">
+            <div class="rounded-2xl bg-white border-2 border-hyrox/40 p-6 reveal" data-retraso="200">
               <p class="text-sm font-bold text-ink/60">4 días/semana</p>
               <p class="mt-3 font-display text-4xl text-ink">65<span class="text-xl">€</span></p>
               <p class="text-xs text-ink/40 font-semibold">/mes</p>
             </div>
-            <div class="rounded-2xl bg-ink p-6 shadow-brand relative overflow-hidden">
+            <div class="rounded-2xl bg-ink p-6 shadow-brand relative overflow-hidden reveal" data-retraso="300">
               <span class="inline-block text-[10px] font-bold uppercase tracking-widish bg-hyrox text-ink px-2.5 py-1 rounded-full">Acceso total</span>
               <p class="mt-4 text-sm font-bold text-white/70">Ilimitada</p>
               <p class="mt-1 font-display text-4xl text-white">75<span class="text-xl">€</span></p>
@@ -838,19 +842,19 @@
       </div>
 
       <!-- Bonos: discreto, pago único -->
-      <div class="mt-16 pt-12 border-t border-ink/10 text-center">
-        <h3 class="font-display uppercase text-xl tracking-widish text-ink">¿Quieres probar sin compromiso?</h3>
+      <div class="mt-16 pt-12 border-t border-ink/10 text-center reveal">
+        <h3 class="font-display uppercase text-xl tracking-widish text-ink texto-animado">¿Quieres probar sin compromiso?</h3>
         <p class="mt-2 text-sm text-ink/60 font-medium">Bonos de pago único, sin cuota ni permanencia.</p>
         <div class="mt-6 flex flex-wrap justify-center gap-4">
-          <div class="rounded-xl border border-ink/10 bg-white px-6 py-3 flex items-center gap-3">
+          <div class="rounded-xl border border-ink/10 bg-white px-6 py-3 flex items-center gap-3 reveal" data-retraso="0">
             <span class="text-sm font-bold text-ink/70">Drop-in</span>
             <span class="font-display text-xl text-ink">10€</span>
           </div>
-          <div class="rounded-xl border border-ink/10 bg-white px-6 py-3 flex items-center gap-3">
+          <div class="rounded-xl border border-ink/10 bg-white px-6 py-3 flex items-center gap-3 reveal" data-retraso="100">
             <span class="text-sm font-bold text-ink/70">Bono 5 sesiones</span>
             <span class="font-display text-xl text-ink">40€</span>
           </div>
-          <div class="rounded-xl border border-ink/10 bg-white px-6 py-3 flex items-center gap-3">
+          <div class="rounded-xl border border-ink/10 bg-white px-6 py-3 flex items-center gap-3 reveal" data-retraso="200">
             <span class="text-sm font-bold text-ink/70">Bono 10 sesiones</span>
             <span class="font-display text-xl text-ink">70€</span>
           </div>
@@ -858,34 +862,34 @@
       </div>
 
       <!-- Ofertas por permanencia: franja destacada -->
-      <div class="mt-16 rounded-3xl bg-ink p-8 sm:p-10">
+      <div class="mt-16 rounded-3xl bg-ink p-8 sm:p-10 reveal">
         <div class="text-center mb-8">
           <span class="inline-block text-xs font-bold tracking-widish uppercase text-hyrox mb-2">Ahorra más</span>
-          <h3 class="font-display uppercase text-2xl sm:text-3xl text-white">Ofertas por permanencia</h3>
+          <h3 class="font-display uppercase text-2xl sm:text-3xl text-white texto-animado">Ofertas por permanencia</h3>
         </div>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
-          <div class="text-center">
+          <div class="text-center reveal" data-retraso="0">
             <div class="w-10 h-10 mx-auto rounded-full bg-white/10 flex items-center justify-center text-white/70">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
             </div>
             <p class="mt-4 font-display text-4xl text-brand-500">-10%</p>
             <p class="mt-1 text-xs font-bold uppercase tracking-widish text-white/60">Pago 3 meses</p>
           </div>
-          <div class="text-center">
+          <div class="text-center reveal" data-retraso="100">
             <div class="w-10 h-10 mx-auto rounded-full bg-white/10 flex items-center justify-center text-white/70">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
             </div>
             <p class="mt-4 font-display text-4xl text-brand-500">-15%</p>
             <p class="mt-1 text-xs font-bold uppercase tracking-widish text-white/60">Pago 6 meses</p>
           </div>
-          <div class="text-center">
+          <div class="text-center reveal" data-retraso="200">
             <div class="w-10 h-10 mx-auto rounded-full bg-white/10 flex items-center justify-center text-white/70">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
             </div>
             <p class="mt-4 font-display text-4xl text-brand-500">-20%</p>
             <p class="mt-1 text-xs font-bold uppercase tracking-widish text-white/60">Pago 1 año</p>
           </div>
-          <div class="text-center">
+          <div class="text-center reveal" data-retraso="300">
             <div class="w-10 h-10 mx-auto rounded-full bg-white/10 flex items-center justify-center text-white/70">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="18" cy="9" r="2.5"/><path d="M16.5 14c2.5.3 4.5 2.3 4.5 6"/></svg>
             </div>
@@ -899,7 +903,7 @@
       </div>
 
       <div class="mt-14 text-center">
-        <a href="#contacto" class="btn btn-primary">Apúntate ahora</a>
+        <a href="#contacto" class="btn btn-primary boton-magnetico">Apúntate ahora</a>
       </div>
 
     </div>
@@ -908,16 +912,16 @@
   <!-- ==================== TESTIMONIOS ==================== -->
   <section id="testimonios" class="bg-ink py-20 lg:py-28">
     <div class="mx-auto max-w-7xl px-5 lg:px-8">
-      <div x-data="reviews" x-cloak>
+      <div x-data="reviews" x-cloak x-effect="!loading && $nextTick(() => iniciarContadores())">
 
         <div class="max-w-2xl mx-auto text-center">
           <span class="inline-block text-xs font-bold tracking-widish uppercase text-hyrox mb-3">Testimonios</span>
-          <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-white">
+          <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-white texto-animado">
             Lo que dice nuestra comunidad
           </h2>
 
           <!-- Rating global dinámico (viene de php/reviews-proxy.php, no hardcodeado) -->
-          <div class="mt-6 inline-flex items-center gap-3 bg-ink-soft border border-white/10 rounded-full px-5 py-3">
+          <div class="mt-6 inline-flex items-center gap-3 bg-ink-soft border border-white/10 rounded-full px-5 py-3 reveal">
             <template x-if="loading">
               <span class="text-sm text-white/50 font-semibold">Cargando reseñas de Google…</span>
             </template>
@@ -928,13 +932,16 @@
                 rel="noopener"
                 class="flex items-center gap-3 group"
               >
-                <span class="font-display text-2xl text-white" x-text="formattedRating()"></span>
+                <span class="font-display text-2xl text-white contador" x-text="formattedRating()"></span>
                 <span class="flex gap-0.5">
                   <template x-for="(filled, i) in stars(rating)" :key="i">
                     <svg class="w-4 h-4" :class="filled ? 'text-hyrox' : 'text-white/20'" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.287 3.957c.3.922-.755 1.688-1.538 1.118l-3.367-2.446a1 1 0 00-1.176 0l-3.367 2.446c-.783.57-1.838-.196-1.538-1.118l1.287-3.957a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 00.95-.69l1.285-3.958z"/></svg>
                   </template>
                 </span>
-                <span class="text-sm text-white/60 font-semibold group-hover:text-white transition-colors" x-text="userRatingCount ? userRatingCount + ' reseñas en Google' : 'Ver en Google'"></span>
+                <span class="text-sm text-white/60 font-semibold group-hover:text-white transition-colors">
+                  <template x-if="userRatingCount"><span><span class="contador" x-text="userRatingCount"></span> reseñas en Google</span></template>
+                  <template x-if="!userRatingCount">Ver en Google</template>
+                </span>
               </a>
             </template>
           </div>
@@ -944,7 +951,7 @@
         </div>
 
         <!-- Carrusel -->
-        <div class="mt-14 max-w-2xl mx-auto" @mouseenter="stopAutoplay()" @mouseleave="startAutoplay()">
+        <div class="mt-14 max-w-2xl mx-auto reveal" @mouseenter="stopAutoplay()" @mouseleave="startAutoplay()">
           <div class="relative">
             <div class="grid">
               <template x-for="(item, index) in items" :key="index">
@@ -1037,7 +1044,7 @@
     <div class="mx-auto max-w-7xl px-5 lg:px-8">
       <div class="max-w-2xl mx-auto text-center">
         <span class="inline-block text-xs font-bold tracking-widish uppercase text-brand-600 mb-3">Galería</span>
-        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-ink">
+        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-ink texto-animado">
           Así es un día en Mugiwara
         </h2>
         <p class="mt-6 text-lg text-ink/70 font-medium">
@@ -1048,56 +1055,56 @@
       <!-- Grid de fotos (bento) -->
       <div class="mt-12 grid grid-cols-2 md:grid-cols-4 auto-rows-[140px] sm:auto-rows-[160px] md:auto-rows-[180px] grid-flow-dense gap-3 sm:gap-4">
 
-        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="md:col-span-2 md:row-span-2 relative rounded-2xl overflow-hidden bg-gradient-to-br from-ink to-brand-900 group">
+        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="md:col-span-2 md:row-span-2 relative rounded-2xl overflow-hidden bg-gradient-to-br from-ink to-brand-900 group imagen-reveal">
           <img src="assets/img/gallery/foto-1.jpg" alt="Entrenamiento en grupo en Mugiwara Box" loading="lazy" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
           <span class="absolute inset-0 flex items-center justify-center text-white/10">
             <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
           </span>
         </a>
 
-        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-brand-600 to-ink group">
+        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-brand-600 to-ink group imagen-reveal">
           <img src="assets/img/gallery/foto-2.jpg" alt="Levantamiento de pesas en Mugiwara Box" loading="lazy" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
           <span class="absolute inset-0 flex items-center justify-center text-white/10">
             <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
           </span>
         </a>
 
-        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-ink to-hyrox-dark/40 group">
+        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-ink to-hyrox-dark/40 group imagen-reveal">
           <img src="assets/img/gallery/foto-3.jpg" alt="Sesión de Hyrox en Mugiwara Box" loading="lazy" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
           <span class="absolute inset-0 flex items-center justify-center text-white/10">
             <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
           </span>
         </a>
 
-        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-brand-800 to-brand-500 group">
+        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-brand-800 to-brand-500 group imagen-reveal">
           <img src="assets/img/gallery/foto-4.jpg" alt="Coach corrigiendo técnica en Mugiwara Box" loading="lazy" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
           <span class="absolute inset-0 flex items-center justify-center text-white/10">
             <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
           </span>
         </a>
 
-        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-ink to-ink-soft group">
+        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-ink to-ink-soft group imagen-reveal">
           <img src="assets/img/gallery/foto-5.jpg" alt="Instalaciones de Mugiwara Box" loading="lazy" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
           <span class="absolute inset-0 flex items-center justify-center text-white/10">
             <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
           </span>
         </a>
 
-        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="md:col-span-2 relative rounded-2xl overflow-hidden bg-gradient-to-br from-hyrox-dark/50 to-ink group">
+        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="md:col-span-2 relative rounded-2xl overflow-hidden bg-gradient-to-br from-hyrox-dark/50 to-ink group imagen-reveal">
           <img src="assets/img/gallery/foto-6.jpg" alt="Ambiente de comunidad en Mugiwara Box" loading="lazy" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
           <span class="absolute inset-0 flex items-center justify-center text-white/10">
             <svg class="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
           </span>
         </a>
 
-        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-brand-500 to-brand-900 group">
+        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-brand-500 to-brand-900 group imagen-reveal">
           <img src="assets/img/gallery/foto-7.jpg" alt="Material de CrossFit en Mugiwara Box" loading="lazy" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
           <span class="absolute inset-0 flex items-center justify-center text-white/10">
             <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
           </span>
         </a>
 
-        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-ink-soft to-ink group">
+        <a href="https://www.instagram.com/mugiwarabox_doshermanas/" target="_blank" rel="noopener" class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-ink-soft to-ink group imagen-reveal">
           <img src="assets/img/gallery/foto-8.jpg" alt="Celebrando un WOD en Mugiwara Box" loading="lazy" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
           <span class="absolute inset-0 flex items-center justify-center text-white/10">
             <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
@@ -1107,7 +1114,7 @@
       </div>
 
       <!-- CTA Instagram -->
-      <div class="mt-8 rounded-2xl bg-ink p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5">
+      <div class="mt-8 rounded-2xl bg-ink p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5 reveal">
         <div class="flex items-center gap-4">
           <div class="w-12 h-12 rounded-full bg-gradient-to-br from-brand-500 to-hyrox flex items-center justify-center shrink-0">
             <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 2.163c-3.148 0-3.53.014-4.771.07-2.043.093-3.17 1.218-3.264 3.263-.056 1.242-.069 1.622-.069 4.771 0 3.149.013 3.53.07 4.771.093 2.043 1.218 3.17 3.263 3.264 1.241.056 1.622.069 4.771.069 3.149 0 3.53-.013 4.771-.069 2.043-.093 3.17-1.219 3.264-3.264.056-1.241.069-1.622.069-4.771 0-3.149-.013-3.529-.069-4.771-.093-2.043-1.221-3.17-3.264-3.263-1.243-.057-1.622-.07-4.771-.07zm0 3.678a5.996 5.996 0 110 11.991 5.996 5.996 0 010-11.991zm0 9.888a3.891 3.891 0 100-7.783 3.891 3.891 0 000 7.783zm6.406-10.845a1.44 1.44 0 11-2.881.001 1.44 1.44 0 012.881-.001z"/></svg>
@@ -1133,7 +1140,7 @@
     <div class="mx-auto max-w-3xl px-5 lg:px-8">
       <div class="text-center">
         <span class="inline-block text-xs font-bold tracking-widish uppercase text-hyrox mb-3">FAQ</span>
-        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-white">
+        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-white texto-animado">
           Preguntas frecuentes
         </h2>
         <p class="mt-6 text-lg text-white/70 font-medium">
@@ -1143,7 +1150,7 @@
 
       <div x-data="faq" x-cloak class="mt-12 divide-y divide-white/10 border-t border-b border-white/10">
         <template x-for="(item, index) in items" :key="index">
-          <div>
+          <div class="reveal" :data-retraso="index * 80">
             <button
               @click="toggle(index)"
               class="w-full flex items-center justify-between gap-4 py-5 text-left"
@@ -1182,9 +1189,9 @@
     <div class="mx-auto max-w-7xl px-5 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
 
       <!-- Columna info -->
-      <div>
+      <div class="reveal reveal-izquierda">
         <span class="inline-block text-xs font-bold tracking-widish uppercase text-brand-600 mb-3">Contacto</span>
-        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-ink">
+        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-ink texto-animado">
           Reserva tu clase de prueba gratis
         </h2>
         <p class="mt-6 text-lg text-ink/70 font-medium">
@@ -1208,7 +1215,7 @@
       </div>
 
       <!-- Columna formulario -->
-      <div x-data="contactForm" x-cloak>
+      <div x-data="contactForm" x-cloak class="reveal reveal-derecha">
 
         <form @submit.prevent="submit()" novalidate x-show="status !== 'success'" class="space-y-5">
 
@@ -1305,9 +1312,9 @@
     <div class="mx-auto max-w-7xl px-5 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
       <!-- Columna info -->
-      <div>
+      <div class="reveal reveal-izquierda">
         <span class="inline-block text-xs font-bold tracking-widish uppercase text-hyrox mb-3">Ubicación</span>
-        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-white">
+        <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tightest text-white texto-animado">
           Te esperamos en Dos Hermanas
         </h2>
         <p class="mt-6 text-lg text-white/70 font-medium">
@@ -1341,7 +1348,7 @@
       </div>
 
       <!-- Columna mapa -->
-      <div class="rounded-3xl overflow-hidden border-4 border-white/10 aspect-square lg:aspect-[4/5]" x-data="{ cargado: false }">
+      <div class="rounded-3xl overflow-hidden border-4 border-white/10 aspect-square lg:aspect-[4/5] reveal reveal-derecha" x-data="{ cargado: false }">
         <!-- Mapa de Google: usa cookies de terceros, mismo criterio que el vídeo de arriba. -->
         <template x-if="cargado || $store.cookies.terceros">
           <iframe
@@ -1372,7 +1379,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
 
         <!-- Marca -->
-        <div>
+        <div class="reveal" data-retraso="0">
           <a href="#inicio" class="flex items-center gap-3">
             <img src="assets/img/icons/logo-white-transparent.png" alt="Mugiwara Box" class="h-11 w-11" />
             <span class="font-display text-lg tracking-widish text-white leading-none">
@@ -1396,7 +1403,7 @@
         </div>
 
         <!-- Navegación -->
-        <div>
+        <div class="reveal" data-retraso="80">
           <p class="text-xs font-bold uppercase tracking-widish text-white/40 mb-4">Navegación</p>
           <ul class="space-y-2.5 text-sm text-white/70 font-medium">
             <li><a href="#cross-training" class="hover:text-white transition-colors">Cross Training</a></li>
@@ -1408,7 +1415,7 @@
         </div>
 
         <!-- Contacto -->
-        <div>
+        <div class="reveal" data-retraso="160">
           <p class="text-xs font-bold uppercase tracking-widish text-white/40 mb-4">Contacto</p>
           <ul class="space-y-2.5 text-sm text-white/70 font-medium">
             <li><a href="tel:+34600265451" class="hover:text-white transition-colors">600 265 451</a></li>
@@ -1418,7 +1425,7 @@
         </div>
 
         <!-- Legal -->
-        <div>
+        <div class="reveal" data-retraso="240">
           <p class="text-xs font-bold uppercase tracking-widish text-white/40 mb-4">Legal</p>
           <ul class="space-y-2.5 text-sm text-white/70 font-medium">
             <li><a href="legal/aviso-legal.html" class="hover:text-white transition-colors">Aviso legal</a></li>

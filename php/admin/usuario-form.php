@@ -16,9 +16,12 @@ require_once __DIR__ . '/_layout.php';
 $usuario = require_role('admin');
 $pdo = get_pdo();
 
+$paquetes = $pdo->query('SELECT id, nombre, sesiones_por_semana FROM paquetes ORDER BY id')->fetchAll();
+
 $errores = [];
 $nombre = '';
 $email = '';
+$paqueteId = null;
 $creado = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -28,6 +31,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $nombre = trim((string) ($_POST['nombre'] ?? ''));
         $email = trim((string) ($_POST['email'] ?? ''));
         $password = (string) ($_POST['password'] ?? '');
+        $paqueteIdRaw = (string) ($_POST['paquete_id'] ?? '');
+        $paqueteId = $paqueteIdRaw !== '' ? (int) $paqueteIdRaw : null;
 
         if ($nombre === '' || mb_strlen($nombre) > 100) {
             $errores['nombre'] = 'Introduce el nombre del cliente.';
@@ -38,6 +43,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (mb_strlen($password) < 8) {
             $errores['password'] = 'La contraseña debe tener al menos 8 caracteres.';
         }
+        if ($paqueteId !== null && !in_array($paqueteId, array_column($paquetes, 'id'), true)) {
+            $errores['paquete'] = 'Ese paquete no existe.';
+        }
 
         if (empty($errores)) {
             $stmt = $pdo->prepare('SELECT id FROM usuarios WHERE email = ?');
@@ -47,8 +55,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 $hash = password_hash($password, PASSWORD_BCRYPT);
                 $pdo->prepare(
-                    "INSERT INTO usuarios (nombre, email, password_hash, rol, activo) VALUES (?, ?, ?, 'cliente', 1)"
-                )->execute([$nombre, $email, $hash]);
+                    "INSERT INTO usuarios (nombre, email, password_hash, rol, activo, paquete_id, fecha_asignacion_paquete)
+                     VALUES (?, ?, ?, 'cliente', 1, ?, ?)"
+                )->execute([
+                    $nombre,
+                    $email,
+                    $hash,
+                    $paqueteId,
+                    $paqueteId !== null ? date('Y-m-d H:i:s') : null,
+                ]);
 
                 // Mostramos la contraseña UNA sola vez, en esta respuesta —
                 // no se guarda en ningún sitio en texto plano ni se vuelve
@@ -108,6 +123,19 @@ admin_header('Nuevo cliente', $usuario, 'usuarios');
         </div>
         <?php if (!empty($errores['password'])): ?><p class="mt-1 text-xs font-semibold text-red-600"><?= $errores['password'] ?></p><?php endif; ?>
         <p class="mt-1 text-xs text-ink/40">Visible en texto para poder dictársela al cliente en persona. Mínimo 8 caracteres.</p>
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold text-ink/70 mb-1.5">Paquete</label>
+        <select name="paquete_id" class="w-full rounded-lg border border-ink/15 px-3 py-2.5">
+          <option value="" <?= $paqueteId === null ? 'selected' : '' ?>>— Sin asignar —</option>
+          <?php foreach ($paquetes as $p): ?>
+            <option value="<?= (int) $p['id'] ?>" <?= $paqueteId === (int) $p['id'] ? 'selected' : '' ?>>
+              <?= htmlspecialchars($p['nombre'], ENT_QUOTES, 'UTF-8') ?><?= $p['sesiones_por_semana'] !== null ? ' (' . (int) $p['sesiones_por_semana'] . '/semana)' : ' (ilimitada)' ?>
+            </option>
+          <?php endforeach; ?>
+        </select>
+        <?php if (!empty($errores['paquete'])): ?><p class="mt-1 text-xs font-semibold text-red-600"><?= $errores['paquete'] ?></p><?php endif; ?>
       </div>
 
       <div class="flex items-center gap-3 pt-2">

@@ -15,7 +15,7 @@ require_once __DIR__ . '/_layout.php';
 $usuario = require_role(['cliente', 'admin']);
 $pdo = get_pdo();
 
-$stmt = $pdo->prepare('SELECT nombre, email, solicitud_eliminacion FROM usuarios WHERE id = ?');
+$stmt = $pdo->prepare('SELECT nombre, email, solicitud_eliminacion, foto_perfil FROM usuarios WHERE id = ?');
 $stmt->execute([$usuario['id']]);
 $datos = $stmt->fetch();
 
@@ -63,6 +63,40 @@ cliente_flash_render();
   <?php if (!empty($errores['general'])): ?>
     <p class="mb-4 text-sm font-semibold text-red-600"><?= htmlspecialchars($errores['general'], ENT_QUOTES, 'UTF-8') ?></p>
   <?php endif; ?>
+
+  <div class="mb-8 rounded-2xl bg-white border border-ink/10 p-6">
+    <p class="text-sm font-bold text-ink/70 mb-4">Foto de perfil</p>
+    <div class="flex items-center gap-6">
+      <?= render_avatar($datos['nombre'], $datos['foto_perfil'], 'w-24 h-24', 'text-xl', 'rounded-full', null, 'border border-ink/10') ?>
+
+      <div class="flex flex-col items-start gap-3">
+        <form method="post" action="foto-perfil.php" enctype="multipart/form-data" class="flex flex-col items-start gap-2">
+          <?= csrf_field() ?>
+          <label for="input-foto" class="btn btn-outline !text-ink !border-ink/20 !py-2 !px-3 text-xs whitespace-nowrap cursor-pointer">Cambiar foto</label>
+          <input type="file" name="foto" id="input-foto" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.jfif,.png,.webp" required class="sr-only" />
+          <p id="nombre-archivo-foto" class="text-xs text-ink/50 hidden"></p>
+          <button type="submit" id="btn-subir-foto" class="btn btn-primary !py-2 !px-3 text-xs hidden">Subir foto</button>
+        </form>
+
+        <?php if ($datos['foto_perfil'] !== null): ?>
+          <form method="post" action="foto-perfil.php">
+            <?= csrf_field() ?>
+            <input type="hidden" name="accion" value="quitar">
+            <button type="submit" class="text-xs font-bold text-red-600 hover:text-red-800 text-left">Quitar foto</button>
+          </form>
+        <?php endif; ?>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('input-foto').addEventListener('change', function () {
+      var archivo = this.files[0] || null;
+      document.getElementById('nombre-archivo-foto').textContent = archivo ? archivo.name : '';
+      document.getElementById('nombre-archivo-foto').classList.toggle('hidden', !archivo);
+      document.getElementById('btn-subir-foto').classList.toggle('hidden', !archivo);
+    });
+  </script>
 
   <form method="post" class="rounded-2xl bg-white border border-ink/10 p-6 space-y-4">
     <?= csrf_field() ?>

@@ -24,7 +24,15 @@ function cliente_header(string $titulo, array $usuario, string $activo = ''): vo
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="../../assets/js/tailwind-config.js"></script>
-  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <?php
+  // Cache-busting automático: la versión es la fecha de modificación del
+  // propio archivo, así que cambia sola cada vez que se edita style.css
+  // sin tener que acordarse de subir un número a mano — y evita que el
+  // navegador siga sirviendo una copia vieja cacheada de la hoja de
+  // estilos (nos pasó justo eso con la insignia de competidor).
+  $versionEstilos = filemtime(__DIR__ . '/../../assets/css/style.css');
+  ?>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=<?= $versionEstilos ?>" />
 </head>
 <body class="bg-paper text-ink antialiased min-h-screen">
 

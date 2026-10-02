@@ -6,6 +6,9 @@
 # Caché de reseñas de Google (se regenera sola en cada deploy)
 /cache/*.json
 
+# Fotos de perfil subidas por los clientes (contenido de usuario, no código)
+/uploads/
+
 # Logs y archivos temporales
 *.log
 *.tmp

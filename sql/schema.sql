@@ -20,6 +20,37 @@ CREATE DATABASE IF NOT EXISTS mugiwara_box
 USE mugiwara_box;
 
 -- ------------------------------------------------------------
+-- paquetes
+-- Tarifas reales del box. sesiones_por_semana NULL = ilimitado (y también
+-- cómo se modelan los Bonos: son sesiones sueltas que no están sujetas al
+-- control de cupo semanal de esta tabla, así que "sin tope" es
+-- exactamente el comportamiento correcto para ellos, no hace falta un
+-- campo aparte). precio es solo informativo, no se usa en ninguna lógica.
+-- ------------------------------------------------------------
+CREATE TABLE paquetes (
+  id                  INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nombre              VARCHAR(50) NOT NULL,
+  -- Distingue a los competidores de los socios normales en los listados
+  -- de apuntados a una clase (ver render_avatar() en php/ui-helpers.php).
+  -- DEFAULT 'socio': es la categoría mayoritaria, así un paquete nuevo
+  -- sin categoría explícita no se marca como competidor por error.
+  categoria           ENUM('socio', 'competidor') NOT NULL DEFAULT 'socio',
+  sesiones_por_semana TINYINT UNSIGNED NULL,
+  precio              DECIMAL(6,2) NULL,
+  UNIQUE KEY uq_paquetes_nombre (nombre)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO paquetes (nombre, categoria, sesiones_por_semana) VALUES
+  ('Tarifa 2', 'socio', 2),
+  ('Tarifa 3', 'socio', 3),
+  ('Tarifa 4', 'socio', 4),
+  ('Ilimitada', 'socio', NULL),
+  ('Competidores 2', 'competidor', 2),
+  ('Competidores 3', 'competidor', 3),
+  ('Competidores 4', 'competidor', 4),
+  ('Bonos', 'socio', NULL);
+
+-- ------------------------------------------------------------
 -- usuarios
 -- ------------------------------------------------------------
 CREATE TABLE usuarios (
@@ -40,7 +71,21 @@ CREATE TABLE usuarios (
   -- desde "Mi perfil". No dispara ningún borrado automático — el admin
   -- lo revisa y gestiona a mano desde Usuarios (ver README).
   solicitud_eliminacion DATETIME NULL,
-  UNIQUE KEY uq_usuarios_email (email)
+  -- Paquete/tarifa asignado por el admin (NULL = sin paquete, sin control
+  -- de cupo semanal). fecha_asignacion_paquete marca desde cuándo cuenta
+  -- la acumulación de sobrante entre semanas — ver cupo_semanal_paquete()
+  -- en php/ui-helpers.php. Se reescribe solo cuando el paquete CAMBIA
+  -- (ver php/admin/usuario-paquete.php), no en cada guardado del admin.
+  paquete_id     INT UNSIGNED NULL,
+  fecha_asignacion_paquete DATETIME NULL,
+  -- Ruta relativa (ej. uploads/perfiles/9_1696000000.jpg), NULL = sin foto
+  -- propia, se muestra un avatar genérico (iniciales, ver avatar_initials()
+  -- en php/ui-helpers.php). Nunca se guarda la imagen en la propia BD.
+  foto_perfil    VARCHAR(255) NULL,
+  UNIQUE KEY uq_usuarios_email (email),
+  CONSTRAINT fk_usuarios_paquete
+    FOREIGN KEY (paquete_id) REFERENCES paquetes(id)
+    ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ------------------------------------------------------------

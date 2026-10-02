@@ -54,9 +54,10 @@ $reservasPorClase = [];
 if ($idsClases !== []) {
     $marcadores = implode(',', array_fill(0, count($idsClases), '?'));
     $stmt = $pdo->prepare(
-        "SELECT r.clase_id, r.estado, u.nombre
+        "SELECT r.clase_id, r.estado, u.nombre, u.foto_perfil, p.categoria
          FROM reservas r
          JOIN usuarios u ON u.id = r.usuario_id
+         LEFT JOIN paquetes p ON p.id = u.paquete_id
          WHERE r.clase_id IN ($marcadores) AND r.estado = 'confirmada'
          ORDER BY r.fecha_reserva ASC"
     );
@@ -108,7 +109,10 @@ admin_flash_render();
   </table>
 </div>
 
-<h2 class="font-display uppercase text-lg text-ink mb-4">Aforo de próximas clases</h2>
+<div class="flex items-center justify-between mb-4">
+  <h2 class="font-display uppercase text-lg text-ink">Aforo de próximas clases</h2>
+  <?= leyenda_competidor() ?>
+</div>
 <div class="rounded-2xl bg-white border border-ink/10 overflow-hidden overflow-x-auto">
   <table class="w-full text-sm">
     <thead class="bg-ink/5 text-left">

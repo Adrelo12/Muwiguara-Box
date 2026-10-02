@@ -67,6 +67,47 @@ if ($usuario['rol'] !== 'admin' && !reserva_semana_abierta($clase['fecha'])) {
     exit;
 }
 
+// Cupo semanal según el paquete asignado. OJO: usuarios.paquete_id IS NULL
+// ("sin paquete") y un paquete real con sesiones_por_semana IS NULL ("tarifa
+// Ilimitada") son dos cosas distintas, aunque el LEFT JOIN de abajo
+// devuelva sesiones_por_semana=NULL en ambos casos — por eso se comprueba
+// u.paquete_id aparte, no solo p.sesiones_por_semana. No aplica al admin,
+// igual que la regla de apertura de semana.
+if ($usuario['rol'] !== 'admin') {
+    $stmt = $pdo->prepare(
+        "SELECT u.paquete_id, p.nombre, p.sesiones_por_semana, u.fecha_asignacion_paquete
+         FROM usuarios u LEFT JOIN paquetes p ON p.id = u.paquete_id
+         WHERE u.id = ?"
+    );
+    $stmt->execute([$usuario['id']]);
+    $info = $stmt->fetch();
+
+    if ($info !== false && $info['paquete_id'] === null) {
+        cliente_flash_set('error', 'Tu cuenta no tiene un paquete asignado, contacta con el box.');
+        header('Location: calendario.php?fecha=' . urlencode($clase['fecha']));
+        exit;
+    }
+
+    if ($info !== false) {
+        $cupo = cupo_semanal_paquete(
+            $pdo,
+            $usuario['id'],
+            $info['sesiones_por_semana'] !== null ? (int) $info['sesiones_por_semana'] : null,
+            $info['fecha_asignacion_paquete'],
+            $clase['fecha']
+        );
+
+        if ($cupo !== null && $cupo['disponibles'] <= 0) {
+            cliente_flash_set('error', sprintf(
+                'Has usado todas tus sesiones disponibles de tu paquete %s esta semana.',
+                $info['nombre']
+            ));
+            header('Location: calendario.php?fecha=' . urlencode($clase['fecha']));
+            exit;
+        }
+    }
+}
+
 $pdo->beginTransaction();
 try {
     // Bloquea la fila de la clase hasta el commit/rollback: cualquier otra

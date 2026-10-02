@@ -18,9 +18,11 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="../assets/js/tailwind-config.js"></script>
   <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/animaciones.css" />
 
   <script defer src="../assets/js/app.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script defer src="../assets/js/animaciones.js"></script>
 </head>
 <body class="bg-paper text-ink antialiased">
 
@@ -37,10 +39,10 @@
   <main class="py-16">
     <div class="mx-auto max-w-3xl px-5">
       <span class="text-xs font-bold uppercase tracking-widish text-brand-600">Legal</span>
-      <h1 class="font-display uppercase text-3xl sm:text-4xl text-ink mt-2 mb-2">Aviso legal</h1>
+      <h1 class="font-display uppercase text-3xl sm:text-4xl text-ink mt-2 mb-2 texto-animado">Aviso legal</h1>
       <p class="text-sm text-ink/50 mb-8">Última actualización: 29 de septiembre de 2026</p>
 
-      <div class="rounded-xl bg-brand-50 border border-brand-200 p-4 mb-10 text-sm text-brand-800">
+      <div class="rounded-xl bg-brand-50 border border-brand-200 p-4 mb-10 text-sm text-brand-800 reveal">
         <strong>Nota para el titular del sitio:</strong> esta plantilla usa marcadores
         <span class="font-mono">[PENDIENTE]</span> allí donde falta un dato identificativo real (razón
         social/NIF, email de contacto). Sustitúyelos en cuanto el negocio esté dado de alta, y haz que un
@@ -48,7 +50,7 @@
       </div>
 
       <div class="space-y-8 text-ink/80 leading-relaxed">
-        <section>
+        <section class="reveal" data-retraso="0">
           <h2 class="font-bold text-lg text-ink mb-2">1. Datos identificativos</h2>
           <p>
             En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la
@@ -66,7 +68,7 @@
           </ul>
         </section>
 
-        <section>
+        <section class="reveal" data-retraso="80">
           <h2 class="font-bold text-lg text-ink mb-2">2. Objeto y ámbito de aplicación</h2>
           <p>
             El presente aviso legal regula el acceso y uso del sitio web mugiwarabox.es (en adelante, "el
@@ -79,7 +81,7 @@
           </p>
         </section>
 
-        <section>
+        <section class="reveal" data-retraso="0">
           <h2 class="font-bold text-lg text-ink mb-2">3. Condiciones de uso</h2>
           <p>
             El usuario se compromete a hacer un uso adecuado y lícito del sitio web y, en su caso, del
@@ -93,7 +95,7 @@
           </p>
         </section>
 
-        <section>
+        <section class="reveal" data-retraso="80">
           <h2 class="font-bold text-lg text-ink mb-2">4. Propiedad intelectual e industrial</h2>
           <p>
             Todos los contenidos del sitio web (textos, imágenes, logotipos, diseño, código fuente,
@@ -104,7 +106,7 @@
           </p>
         </section>
 
-        <section>
+        <section class="reveal" data-retraso="0">
           <h2 class="font-bold text-lg text-ink mb-2">5. Enlaces y contenido de terceros</h2>
           <p>
             Este sitio incluye enlaces y contenido embebido de terceros (Instagram, YouTube, Google
@@ -115,7 +117,7 @@
           </p>
         </section>
 
-        <section>
+        <section class="reveal" data-retraso="80">
           <h2 class="font-bold text-lg text-ink mb-2">6. Limitación de responsabilidad</h2>
           <p>
             El titular del sitio no garantiza la disponibilidad continua del sitio web ni del área
@@ -126,7 +128,7 @@
           </p>
         </section>
 
-        <section>
+        <section class="reveal" data-retraso="0">
           <h2 class="font-bold text-lg text-ink mb-2">7. Legislación aplicable y fuero</h2>
           <p>
             Las presentes condiciones se rigen por la legislación española. Para la resolución de

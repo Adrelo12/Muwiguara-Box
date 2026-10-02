@@ -18,9 +18,11 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="../assets/js/tailwind-config.js"></script>
   <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/animaciones.css" />
 
   <script defer src="../assets/js/app.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script defer src="../assets/js/animaciones.js"></script>
 </head>
 <body class="bg-paper text-ink antialiased">
 
@@ -37,10 +39,10 @@
   <main class="py-16">
     <div class="mx-auto max-w-3xl px-5">
       <span class="text-xs font-bold uppercase tracking-widish text-brand-600">Legal</span>
-      <h1 class="font-display uppercase text-3xl sm:text-4xl text-ink mt-2 mb-2">Política de privacidad</h1>
+      <h1 class="font-display uppercase text-3xl sm:text-4xl text-ink mt-2 mb-2 texto-animado">Política de privacidad</h1>
       <p class="text-sm text-ink/50 mb-8">Última actualización: 29 de septiembre de 2026</p>
 
-      <div class="rounded-xl bg-brand-50 border border-brand-200 p-4 mb-10 text-sm text-brand-800">
+      <div class="rounded-xl bg-brand-50 border border-brand-200 p-4 mb-10 text-sm text-brand-800 reveal">
         <strong>Nota para el titular del sitio:</strong> plantilla conforme al RGPD y la LOPDGDD, con
         marcadores <span class="font-mono">[PENDIENTE]</span> en los datos identificativos que faltan.
         Sustitúyelos en cuanto el negocio esté dado de alta y haz que un asesor legal la revise antes de
@@ -48,7 +50,7 @@
       </div>
 
       <div class="space-y-8 text-ink/80 leading-relaxed">
-        <section>
+        <section class="reveal" data-retraso="0">
           <h2 class="font-bold text-lg text-ink mb-2">1. Responsable del tratamiento</h2>
           <ul class="list-disc pl-6 space-y-1">
             <li>Titular: <span class="font-mono text-brand-700">[PENDIENTE — autónomo/nombre y apellidos o razón social]</span></li>
@@ -61,11 +63,11 @@
           </ul>
         </section>
 
-        <section>
+        <section class="reveal" data-retraso="80">
           <h2 class="font-bold text-lg text-ink mb-2">2. Qué datos recogemos, con qué finalidad y por qué podemos hacerlo</h2>
           <p>A través de este sitio web tratamos datos personales en dos flujos distintos:</p>
 
-          <div class="mt-4 rounded-xl bg-white border border-ink/10 p-4">
+          <div class="mt-4 rounded-xl bg-white border border-ink/10 p-4 reveal reveal-izquierda" data-retraso="0">
             <p class="font-bold text-ink mb-2">a) Formulario de contacto</p>
             <ul class="list-disc pl-6 space-y-1">
               <li><strong>Datos:</strong> nombre, email, teléfono (opcional) y el mensaje que escribas.</li>
@@ -74,7 +76,7 @@
             </ul>
           </div>
 
-          <div class="mt-4 rounded-xl bg-white border border-ink/10 p-4">
+          <div class="mt-4 rounded-xl bg-white border border-ink/10 p-4 reveal reveal-derecha" data-retraso="120">
             <p class="font-bold text-ink mb-2">b) Registro, cuenta de usuario y reservas de clases</p>
             <ul class="list-disc pl-6 space-y-1">
               <li><strong>Datos:</strong> nombre, email, contraseña (nunca en texto plano — se guarda con hash bcrypt, ver "Seguridad" más abajo) e historial de reservas de clases (qué clase, cuándo, y si está confirmada o cancelada).</li>
@@ -96,7 +98,7 @@
           </div>
         </section>
 
-        <section>
+        <section class="reveal" data-retraso="0">
           <h2 class="font-bold text-lg text-ink mb-2">3. Destinatarios y encargados del tratamiento</h2>
           <p>Tus datos no se ceden a terceros salvo obligación legal. Los únicos terceros que intervienen son:</p>
           <ul class="list-disc pl-6 mt-3 space-y-1">
@@ -115,7 +117,7 @@
           </ul>
         </section>
 
-        <section>
+        <section class="reveal" data-retraso="80">
           <h2 class="font-bold text-lg text-ink mb-2">4. Plazo de conservación</h2>
           <ul class="list-disc pl-6 space-y-1">
             <li>Datos del formulario de contacto: mientras sea necesario para atender tu solicitud y, después, hasta que solicites su supresión.</li>
@@ -123,7 +125,7 @@
           </ul>
         </section>
 
-        <section>
+        <section class="reveal" data-retraso="0">
           <h2 class="font-bold text-lg text-ink mb-2">5. Tus derechos</h2>
           <p>
             Puedes ejercer en cualquier momento tus derechos de <strong>acceso, rectificación, supresión
@@ -141,7 +143,7 @@
           </p>
         </section>
 
-        <section>
+        <section class="reveal" data-retraso="80">
           <h2 class="font-bold text-lg text-ink mb-2">6. Medidas de seguridad</h2>
           <ul class="list-disc pl-6 space-y-1">
             <li>Las contraseñas nunca se guardan en texto plano: se almacenan con hash bcrypt, un algoritmo de un solo sentido diseñado para este fin — ni siquiera el titular del sitio puede ver tu contraseña real.</li>
